@@ -1,0 +1,10 @@
+# Quality gates from round-2 pitch deck slide 13 & rules (PROJECT-BRIEF.md)
+required_confirmations: 2
+p0_recall_min: 1.0
+p0_false_alarm_max: 0.01
+wrong_ward_max: 0.02
+unsure_ward_max: 0.15
+median_stop_to_speak_s_max: 1.2
+sealed_rate_min: 0.90
+cost_inr_per_call_max: 2.00
+max_intra_reply_gap_ms: 300.0

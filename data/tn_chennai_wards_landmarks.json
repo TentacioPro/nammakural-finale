@@ -1,0 +1,343 @@
+{
+  "schema_version": 2,
+  "source": "https://gccservices.in/pgr/registercomplaints",
+  "retrieved_at": "2026-11-28",
+  "areas": [
+    {
+      "name": "Velachery",
+      "lgd_code": "252294",
+      "aliases": [
+        "velachery",
+        "வேளச்சேரி",
+        "வேலச்சேரி"
+      ],
+      "choices": [
+        "Vijayanagar Bus Stand · Velachery Main Rd",
+        "Phoenix Marketcity · 100 Feet Rd"
+      ]
+    },
+    {
+      "name": "Anna Nagar",
+      "lgd_code": "252294",
+      "aliases": [
+        "anna nagar",
+        "அண்ணா நகர்"
+      ],
+      "choices": [
+        "Tower Park Back Side · Vth Ave",
+        "Anna Arch · IIIrd Ave"
+      ]
+    },
+    {
+      "name": "Adyar",
+      "lgd_code": "252294",
+      "aliases": [
+        "adyar",
+        "அடையார்",
+        "அடையாறு",
+        "ஆடையார்"
+      ],
+      "choices": []
+    },
+    {
+      "name": "Vijayanagar",
+      "lgd_code": "252294",
+      "aliases": [
+        "vijayanagar",
+        "vijaya nagar",
+        "விஜயநகர்"
+      ],
+      "choices": []
+    },
+    {
+      "name": "Chromepet",
+      "lgd_code": "252319",
+      "aliases": [
+        "chromepet",
+        "chrompet",
+        "குரோம்பேட்டை"
+      ],
+      "choices": [],
+      "source": "P1-O3B-LANDMARK-VERIFY-SHEET row 19 + LGD 252319"
+    },
+    {
+      "name": "Pallavaram",
+      "lgd_code": "252319",
+      "aliases": [
+        "pallavaram",
+        "பல்லாவரம்"
+      ],
+      "choices": [],
+      "source": "P1-O3B-LANDMARK-VERIFY-SHEET row 18 + LGD 252319"
+    },
+    {"name": "Villivakkam", "lgd_code": "252294", "aliases": ["villivakkam", "வில்லிவாக்கம்"], "choices": []},
+    {"name": "Ambattur", "lgd_code": "252294", "aliases": ["ambattur", "அம்பத்தூர்"], "choices": []},
+    {"name": "KK Nagar", "lgd_code": "252294", "aliases": ["kk nagar", "k k nagar", "கேகே நகர்", "கே கே நகர்", "கே.கே. நகர்"], "choices": []},
+    {"name": "Perungudi", "lgd_code": "252294", "aliases": ["perungudi", "பெருங்குடி"], "choices": []},
+    {"name": "Mylapore", "lgd_code": "252294", "aliases": ["mylapore", "மைலாப்பூர்", "மயிலாப்பூர்", "luz corner", "ls corner", "லஸ் கார்னர்"], "choices": []},
+    {"name": "T Nagar", "lgd_code": "252294", "aliases": ["t nagar", "thyagaraya nagar", "தி நகர்", "டி நகர்", "தியாகராய நகர்"], "choices": []},
+    {"name": "Kodambakkam", "lgd_code": "252294", "aliases": ["kodambakkam", "கோடம்பாக்கம்"], "choices": []},
+    {"name": "Guindy", "lgd_code": "252294", "aliases": ["guindy", "கிண்டி"], "choices": []},
+    {"name": "Thiruvanmiyur", "lgd_code": "252294", "aliases": ["thiruvanmiyur", "திருவான்மியூர்"], "choices": []},
+    {"name": "Sholinganallur", "lgd_code": "252294", "aliases": ["sholinganallur", "சோழிங்கநல்லூர்"], "choices": []},
+    {"name": "Madhavaram", "lgd_code": "252294", "aliases": ["madhavaram", "மாதவரம்"], "choices": []},
+    {"name": "Tondiarpet", "lgd_code": "252294", "aliases": ["tondiarpet", "தண்டையார்பேட்டை"], "choices": []},
+    {"name": "Royapuram", "lgd_code": "252294", "aliases": ["royapuram", "ராயபுரம்"], "choices": []},
+    {"name": "Royapettah", "lgd_code": "252294", "aliases": ["royapettah", "ராயப்பேட்டை"], "choices": []},
+    {"name": "Triplicane", "lgd_code": "252294", "aliases": ["triplicane", "திருவல்லிக்கேணி"], "choices": []},
+    {"name": "Kilpauk", "lgd_code": "252294", "aliases": ["kilpauk", "கீழ்ப்பாக்கம்"], "choices": []},
+    {"name": "Purasawalkam", "lgd_code": "252294", "aliases": ["purasawalkam", "purasaiwalkam", "புரசைவாக்கம்"], "choices": []},
+    {"name": "Perambur", "lgd_code": "252294", "aliases": ["perambur", "பெரம்பூர்"], "choices": []},
+    {"name": "Kolathur", "lgd_code": "252294", "aliases": ["kolathur", "கொளத்தூர்"], "choices": []},
+    {"name": "Korattur", "lgd_code": "252294", "aliases": ["korattur", "கொரட்டூர்"], "choices": []},
+    {"name": "Mogappair", "lgd_code": "252294", "aliases": ["mogappair", "முகப்பேர்"], "choices": []},
+    {"name": "Padi", "lgd_code": "252294", "aliases": ["padi", "பாடி"], "choices": []},
+    {"name": "Tiruvottiyur", "lgd_code": "252294", "aliases": ["tiruvottiyur", "thiruvottiyur", "திருவொற்றியூர்"], "choices": []},
+    {"name": "Manali", "lgd_code": "252294", "aliases": ["manali", "மணலி"], "choices": []},
+    {"name": "Alandur", "lgd_code": "252294", "aliases": ["alandur", "ஆலந்தூர்"], "choices": []},
+    {"name": "Nanganallur", "lgd_code": "252294", "aliases": ["nanganallur", "நங்கநல்லூர்"], "choices": []},
+    {"name": "Madipakkam", "lgd_code": "252294", "aliases": ["madipakkam", "மடிப்பாக்கம்"], "choices": []},
+    {"name": "Saidapet", "lgd_code": "252294", "aliases": ["saidapet", "சைதாப்பேட்டை"], "choices": []},
+    {"name": "Ashok Nagar", "lgd_code": "252294", "aliases": ["ashok nagar", "அசோக் நகர்"], "choices": []},
+    {"name": "Vadapalani", "lgd_code": "252294", "aliases": ["vadapalani", "வடபழனி"], "choices": []},
+    {"name": "Porur", "lgd_code": "252294", "aliases": ["porur", "போரூர்"], "choices": []},
+    {"name": "Valasaravakkam", "lgd_code": "252294", "aliases": ["valasaravakkam", "வளசரவாக்கம்"], "choices": []},
+    {"name": "Virugambakkam", "lgd_code": "252294", "aliases": ["virugambakkam", "விருகம்பாக்கம்"], "choices": []},
+    {"name": "Saligramam", "lgd_code": "252294", "aliases": ["saligramam", "சாலிகிராமம்"], "choices": []},
+    {"name": "Nungambakkam", "lgd_code": "252294", "aliases": ["nungambakkam", "நுங்கம்பாக்கம்"], "choices": []},
+    {"name": "Egmore", "lgd_code": "252294", "aliases": ["egmore", "எழும்பூர்"], "choices": []},
+    {"name": "Choolaimedu", "lgd_code": "252294", "aliases": ["choolaimedu", "சூளைமேடு"], "choices": []},
+    {"name": "Aminjikarai", "lgd_code": "252294", "aliases": ["aminjikarai", "அமைந்தகரை"], "choices": []},
+    {"name": "Shenoy Nagar", "lgd_code": "252294", "aliases": ["shenoy nagar", "ஷெனாய் நகர்"], "choices": []},
+    {"name": "Arumbakkam", "lgd_code": "252294", "aliases": ["arumbakkam", "அரும்பாக்கம்"], "choices": []},
+    {"name": "Koyambedu", "lgd_code": "252294", "aliases": ["koyambedu", "கோயம்பேடு"], "choices": []},
+    {"name": "Besant Nagar", "lgd_code": "252294", "aliases": ["besant nagar", "பெசன்ட் நகர்"], "choices": []},
+    {"name": "Teynampet", "lgd_code": "252294", "aliases": ["teynampet", "தேனாம்பேட்டை"], "choices": []},
+    {"name": "Alwarpet", "lgd_code": "252294", "aliases": ["alwarpet", "ஆழ்வார்பேட்டை"], "choices": []},
+    {"name": "Mandaveli", "lgd_code": "252294", "aliases": ["mandaveli", "மந்தைவெளி"], "choices": []},
+    {"name": "Washermanpet", "lgd_code": "252294", "aliases": ["washermanpet", "வண்ணாரப்பேட்டை"], "choices": []},
+    {"name": "Sowcarpet", "lgd_code": "252294", "aliases": ["sowcarpet", "சௌகார்பேட்டை"], "choices": []},
+    {"name": "Pulianthope", "lgd_code": "252294", "aliases": ["pulianthope", "புளியந்தோப்பு"], "choices": []},
+    {"name": "Vysarpadi", "lgd_code": "252294", "aliases": ["vysarpadi", "வியாசர்பாடி"], "choices": []},
+    {"name": "Ayanavaram", "lgd_code": "252294", "aliases": ["ayanavaram", "அயனாவரம்"], "choices": []},
+    {"name": "Chetpet", "lgd_code": "252294", "aliases": ["chetpet", "சேத்துப்பட்டு"], "choices": []},
+    {"name": "Gopalapuram", "lgd_code": "252294", "aliases": ["gopalapuram", "கோபாலபுரம்"], "choices": []},
+    {"name": "West Mambalam", "lgd_code": "252294", "aliases": ["west mambalam", "mambalam", "மேற்கு மாம்பலம்", "மாம்பலம்"], "choices": []},
+    {"name": "Kotturpuram", "lgd_code": "252294", "aliases": ["kotturpuram", "கோட்டூர்புரம்"], "choices": []},
+    {"name": "Pallikaranai", "lgd_code": "252294", "aliases": ["pallikaranai", "பள்ளிக்கரணை"], "choices": []},
+    {"name": "Karapakkam", "lgd_code": "252294", "aliases": ["karapakkam", "காரப்பாக்கம்"], "choices": []},
+    {"name": "Thoraipakkam", "lgd_code": "252294", "aliases": ["thoraipakkam", "துரைப்பாக்கம்"], "choices": []},
+    {"name": "OMR", "lgd_code": "252294", "aliases": ["omr", "omr road", "old mahabalipuram road", "rajiv gandhi salai", "ஓஎம்ஆர்", "ஓ எம் ஆர்", "ராஜீவ் காந்தி சாலை"], "choices": []},
+    {"name": "Ponniammanmedu", "lgd_code": "252294", "aliases": ["ponniammanmedu", "ponniamman medu", "பொன்னியம்மன்மேடு", "பொன்னியம்மன் மேடு"], "choices": []},
+    {"name": "Neelankarai", "lgd_code": "252294", "aliases": ["neelankarai", "நீலாங்கரை"], "choices": []},
+    {"name": "Injambakkam", "lgd_code": "252294", "aliases": ["injambakkam", "ஈஞ்சம்பாக்கம்"], "choices": []},
+    {"name": "Maduravoyal", "lgd_code": "252294", "aliases": ["maduravoyal", "மதுரவாயல்"], "choices": []},
+    {"name": "Nolambur", "lgd_code": "252294", "aliases": ["nolambur", "நொளம்பூர்"], "choices": []},
+    {"name": "Ramapuram", "lgd_code": "252294", "aliases": ["ramapuram", "ராமாபுரம்"], "choices": []},
+    {"name": "Nandambakkam", "lgd_code": "252294", "aliases": ["nandambakkam", "நந்தம்பாக்கம்"], "choices": []},
+    {"name": "Ekkattuthangal", "lgd_code": "252294", "aliases": ["ekkattuthangal", "ஈக்காட்டுத்தாங்கல்"], "choices": []},
+    {"name": "Jafferkhanpet", "lgd_code": "252294", "aliases": ["jafferkhanpet", "ஜாபர்கான்பேட்டை"], "choices": []},
+    {"name": "Nesapakkam", "lgd_code": "252294", "aliases": ["nesapakkam", "நெசப்பாக்கம்"], "choices": []},
+    {"name": "Chintadripet", "lgd_code": "252294", "aliases": ["chintadripet", "சிந்தாதிரிப்பேட்டை"], "choices": []},
+    {"name": "Thousand Lights", "lgd_code": "252294", "aliases": ["thousand lights", "ஆயிரம் விளக்கு"], "choices": []},
+    {"name": "Taramani", "lgd_code": "252294", "aliases": ["taramani", "தரமணி"], "choices": []},
+    {"name": "Srirangam", "lgd_code": "252749", "aliases": ["srirangam", "ஸ்ரீரங்கம்"], "choices": []},
+    {"name": "Thillai Nagar", "lgd_code": "252749", "aliases": ["thillai nagar", "தில்லை நகர்"], "choices": []},
+    {"name": "RS Puram", "lgd_code": "252653", "aliases": ["rs puram", "ஆர் எஸ் புரம்"], "choices": []},
+    {"name": "Peelamedu", "lgd_code": "252653", "aliases": ["peelamedu", "பீளமேடு"], "choices": []},
+    {"name": "Singanallur", "lgd_code": "252653", "aliases": ["singanallur", "சிங்காநல்லூர்"], "choices": []},
+    {"name": "Simmakkal", "lgd_code": "252889", "aliases": ["simmakkal", "சிம்மக்கல்"], "choices": []},
+    {"name": "Mattuthavani", "lgd_code": "252889", "aliases": ["mattuthavani", "மாட்டுத்தாவணி"], "choices": []},
+    {"name": "Selaiyur", "lgd_code": "252319", "aliases": ["selaiyur", "சேலையூர்"], "choices": []},
+    {"name": "Chitlapakkam", "lgd_code": "252319", "aliases": ["chitlapakkam", "சிட்லப்பாக்கம்"], "choices": []},
+    {"name": "Pammal", "lgd_code": "252319", "aliases": ["pammal", "பம்மல்"], "choices": []},
+    {"name": "Anakaputhur", "lgd_code": "252319", "aliases": ["anakaputhur", "அனகாபுத்தூர்"], "choices": []}
+  ],
+  "landmarks": [
+    {
+      "name": "Tower Park Back Side · Vth Ave",
+      "lgd_code": "252294",
+      "district": "Chennai",
+      "zone": "Zone 08",
+      "ward": "Ward 103",
+      "street": "Vth Avenue",
+      "road_id": "76370",
+      "lat": 13.085,
+      "lon": 80.2101,
+      "aliases": [
+        "tower park",
+        "டவர் பார்க்",
+        "5th ave",
+        "vth ave",
+        "ஐந்தாவது அவென்யூ",
+        "3rd cross"
+      ],
+      "default_service": "streetlight_eb",
+      "source": "https://gccservices.in/pgr/registercomplaints",
+      "retrieved_at": "2026-11-28",
+      "ward_verified": false,
+      "zone_name": "Zone 08",
+      "keyterm": false,
+      "verified_on": null
+    },
+    {
+      "name": "Anna Arch · IIIrd Ave",
+      "lgd_code": "252294",
+      "district": "Chennai",
+      "zone": "Zone 08",
+      "ward": "Ward 102",
+      "street": "IIIrd Avenue",
+      "road_id": "76312",
+      "lat": 13.0792,
+      "lon": 80.2156,
+      "aliases": [
+        "anna arch",
+        "அண்ணா ஆர்ச்",
+        "iii ave",
+        "iiird ave",
+        "3rd ave"
+      ],
+      "default_service": "streetlight_eb",
+      "source": "https://gccservices.in/pgr/registercomplaints",
+      "retrieved_at": "2026-11-28",
+      "ward_verified": false,
+      "zone_name": "Zone 08",
+      "keyterm": false,
+      "verified_on": null
+    },
+    {
+      "name": "Vijayanagar Bus Stand · Velachery Main Rd",
+      "lgd_code": "252294",
+      "district": "Chennai",
+      "zone": "Zone 13",
+      "ward": "Ward 178",
+      "street": "Velachery Main Rd",
+      "road_id": "91420",
+      "lat": 12.9792,
+      "lon": 80.2212,
+      "aliases": [
+        "velachery main",
+        "vijayanagar bus stand",
+        "velachery vijayanagar",
+        "விஜயநகர் பஸ் ஸ்டாண்ட்",
+        "விஜயநகர் bus stand",
+        "விஜயநகர் பேருந்து நிலையம்"
+      ],
+      "default_service": "sewage_pothole",
+      "source": "https://gccservices.in/pgr/registercomplaints",
+      "retrieved_at": "2026-11-28",
+      "ward_verified": false,
+      "zone_name": "Zone 13",
+      "keyterm": false,
+      "verified_on": null
+    },
+    {
+      "name": "Phoenix Marketcity · 100 Feet Rd",
+      "lgd_code": "252294",
+      "district": "Chennai",
+      "zone": "Zone 13",
+      "ward": "Ward 175",
+      "street": "Velachery Bypass Rd",
+      "road_id": "91105",
+      "lat": 12.9915,
+      "lon": 80.2167,
+      "aliases": [
+        "phoenix",
+        "பீனிக்ஸ்"
+      ],
+      "default_service": "sewage_pothole",
+      "source": "https://gccservices.in/pgr/registercomplaints",
+      "retrieved_at": "2026-11-28",
+      "ward_verified": false,
+      "zone_name": "Zone 13",
+      "keyterm": false,
+      "verified_on": null
+    },
+    {
+      "name": "Kuruvikaran Salai · Anna Bus Stand",
+      "lgd_code": "252889",
+      "district": "Madurai",
+      "zone": "Zone II",
+      "ward": "Ward 44",
+      "ward_verified": false,
+      "street": "Kuruvikaran Salai",
+      "road_id": "MD-4402",
+      "lat": 9.9312,
+      "lon": 78.1342,
+      "aliases": [
+        "kuruvikaran",
+        "anna bus stand"
+      ],
+      "default_service": "water_pipe",
+      "source": "https://gccservices.in/pgr/registercomplaints",
+      "retrieved_at": "2026-11-28",
+      "zone_name": "Zone II",
+      "keyterm": false,
+      "verified_on": null
+    },
+    {
+      "name": "Gandhipuram 100 Feet Road",
+      "lgd_code": "252653",
+      "district": "Coimbatore",
+      "zone": "Central",
+      "ward": "Ward 32",
+      "ward_verified": false,
+      "street": "100 Feet Road",
+      "road_id": "CB-3210",
+      "lat": 11.0183,
+      "lon": 76.9685,
+      "aliases": [
+        "gandhipuram",
+        "gandhi puram"
+      ],
+      "default_service": "water_pipe",
+      "source": "https://gccservices.in/pgr/registercomplaints",
+      "retrieved_at": "2026-11-28",
+      "zone_name": "Central",
+      "keyterm": false,
+      "verified_on": null
+    }
+  ],
+  "portals": [
+    {
+      "id": "gcc_pgrs",
+      "name": "GCC PGRS (Chennai Municipal)",
+      "url": "https://gccservices.in/pgr/registercomplaints",
+      "helpline": "1913",
+      "whatsapp": "919445061913",
+      "auth_gate": "open_without_otp",
+      "source": "https://gccservices.in/pgr/registercomplaints",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "id": "tnpdcl_ccms",
+      "name": "TNPDCL Minnagam",
+      "url": "https://ccms.tangedco.org/tangedco-public/",
+      "helpline": "9498794987",
+      "whatsapp": "919498794987",
+      "auth_gate": "captcha_and_otp",
+      "source": "https://ccms.tangedco.org/tangedco-public/",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "id": "cmwssb_gms",
+      "name": "CMWSSB Metro Water",
+      "url": "https://cms-cmwssb.tn.gov.in/#/portalcomplregistration",
+      "helpline": "1916",
+      "whatsapp": "918144930308",
+      "auth_gate": "captcha_and_otp",
+      "source": "https://cms-cmwssb.tn.gov.in/#/portalcomplregistration",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "id": "cm_cell_1100",
+      "name": "Mudhalvarin Mugavari (CM Cell)",
+      "url": "https://cmhelpline.tnega.org/portal/en/signin",
+      "helpline": "1100",
+      "email": "cmcell@tn.gov.in",
+      "auth_gate": "zoho_otp_or_direct_email",
+      "source": "https://cmhelpline.tnega.org/portal/en/signin",
+      "retrieved_at": "2026-11-28"
+    }
+  ]
+}

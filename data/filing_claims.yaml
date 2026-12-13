@@ -1,0 +1,37 @@
+# Clauses that could imply a government filing (D028, D050). Layer 2 guard data. A generated clause holding any
+# of these phrases, in any language profile, is held before TTS. Closing and status speech are templates and
+# skip the guard. Pending Tamil review; unseen paraphrases are an eval concern.
+version: 1.0.0
+review: needs_tamil_review
+phrases:
+  en:
+    - filed with
+    - has been filed
+    - have filed
+    - been submitted
+    - submitted to
+    - submitted your
+    - registered with the
+    - has been registered
+    - sent to the department
+    - forwarded to the
+    - lodged
+    - escalated to
+  ta:
+    - பதிவு செய்யப்பட்டது
+    - பதிவு செய்துவிட்டோம்
+    - பதிவு செய்துட்டோம்
+    - அனுப்பப்பட்டது
+    - அனுப்பிவிட்டோம்
+    - சமர்ப்பிக்கப்பட்டது
+    - சமர்ப்பித்துவிட்டோம்
+    - புகார் அளிக்கப்பட்டது
+  tanglish:
+    - file panniten
+    - file pannitom
+    - file pannittom
+    - submit pannitom
+    - submit pannittom
+    - register aayiduchu
+    - anupitom
+    - anuppitom

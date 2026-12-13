@@ -1,0 +1,51 @@
+# 3 services: docker compose up --build (livekit + api + worker)
+# Call recording is handled in-agent (consent-gated WAV tracks on /data/recordings).
+name: nammakural-v2
+
+x-app: &app
+  build: .
+  image: nammakural-v2:m1
+  env_file: .env
+  environment:
+    LIVEKIT_URL: ws://livekit:7880
+    LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-ws://127.0.0.1:7880}
+    NK_DB_PATH: /data/nammakural.db
+    NK_METRICS_PATH: /data/logs/metrics.jsonl
+  volumes:
+    - nk-data:/data
+  restart: unless-stopped
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.13.11@sha256:25cd902de7cacbd5f1f779f6a6ac1eae20ba8f56b0935934ce6b0ab80d1e3d20
+    command: ["--config", "/etc/livekit.yaml", "--node-ip", "${LIVEKIT_NODE_IP:-127.0.0.1}"]
+    volumes:
+      - ./infra/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "127.0.0.1:7880:7880"
+      - "7881:7881"
+      - "50000-50060:50000-50060/udp"
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${NK_API_PORT:-8010}:8000"
+    depends_on:
+      - livekit
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 5s
+      retries: 10
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "core.agent", "start"]
+    depends_on:
+      api:
+        condition: service_healthy
+    stop_grace_period: 25s
+
+volumes:
+  nk-data:

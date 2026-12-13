@@ -1,0 +1,87 @@
+# Runtime timers, thresholds, and settings for NammaKural v2 (no literals in Python).
+consent:
+  backstop_s: 90.0
+  max_no_words: 3
+
+seal:
+  required_confirmations: 2
+  card_cache_ttl_s: 600.0
+
+barge_in:
+  mode: vad
+  min_duration: 0.4
+  min_words: 0
+  resume_false_interruption: true
+  aec_warmup_duration: 1.0
+
+stt:
+  vad_min_silence_ms: 800
+  endpointing_min_delay: 0.07
+  preemptive_generation: true
+  stale_final_delay_s: 0.15
+  stale_final_gap_s: 0.30
+
+# X9: LiveKit BVC noise cancellation (LiveKit Cloud feature). Production worker connects to LiveKit Cloud; local dev livekit-server cannot run it.
+noise_cancellation:
+  enabled: true  # r2(X9-on): set false to turn BVC off without code
+
+hesitation:
+  max_words: 4
+  wait_s: 1.5
+
+silence:
+  user_away_timeout_s: 15.0
+  max_nudges: 2
+  zero_turn_close_s: 120.0  # N1: never-heard caller stays open until this much total silence
+  max_call_duration_s: 360.0
+  close_playout_timeout_s: 8.0
+
+read_back:
+  filler_wait_s: 0.6
+  verifier_timeout_s: 2.0
+  text_hold_max_s: 1.0
+
+grace_seconds: 10.0
+reconnect:
+  reply_watchdog_s: 6.0  # N2: after a rejoin, re-speak the last prompt if a user turn gets no reply within this
+
+recording:
+  enabled: true
+  retention_days: 30
+  store_agent_track: true
+  pad_tolerance_ms: 60
+
+dev_trace:
+  retention_days: 2
+
+verifier:
+  http_timeout_s: 4.0
+  talker_wait_ms: 350
+
+text_turns:
+  max_chars: 400
+  min_interval_s: 1.0
+
+geo:
+  bbox: [8.0, 13.7, 76.2, 80.4]
+  snap_m: 150
+  offer_pin: true
+  reverse_geocode: on
+  reverse_geocode_cfg: {timeout_s: 0.8, max_calls_per_room: 3, languages: [ta, en]}
+  map_provider: leaflet  # google | leaflet (D63); env NK_MAP_PROVIDER overrides
+
+scorer:
+  frame_s: 0.02
+  floor_percentile: 20
+  floor_offset_db: 15.0
+  min_threshold_db: -50.0
+  min_segment_s: 0.15
+  merge_gap_s: 0.35
+  barge_in_window_s: 4.0
+  missed_reply_window_s: 6.0
+  min_caller_segment_s: 0.6
+  max_gap_s: 15.0
+  audio_user_match_before_s: 0.5
+  audio_user_match_after_s: 5.0
+  close_window_s: 1.0
+  recorder_offset_s: 0.1

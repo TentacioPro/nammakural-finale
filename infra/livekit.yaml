@@ -1,0 +1,12 @@
+port: 7880
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50060
+  use_external_ip: false
+  advertise_internal_ip: true
+  enable_loopback_candidate: true
+logging:
+  level: info
+keys:
+  nammakuraldev: nammakural-local-dev-secret-change-me

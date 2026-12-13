@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0.0",
+  "state": "Tamil Nadu",
+  "district_count": 38,
+  "districts": [
+    {
+      "code": "TN-CHN",
+      "name": "Chennai",
+      "local_body_type": "corporation",
+      "local_body": "Greater Chennai Corporation (GCC)",
+      "aliases": [
+        "chennai",
+        "சென்னை",
+        "tower park",
+        "anna nagar",
+        "adyar",
+        "velachery",
+        "t nagar",
+        "kodambakkam",
+        "mylapore",
+        "ambattur",
+        "அடையாறு",
+        "வேளச்சேரி",
+        "அண்ணா நகர்",
+        "தி நகர்",
+        "டவர் பார்க்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "568"
+    },
+    {
+      "code": "TN-CBE",
+      "name": "Coimbatore",
+      "local_body_type": "corporation",
+      "local_body": "Coimbatore City Municipal Corporation",
+      "aliases": [
+        "coimbatore",
+        "kovai",
+        "கோவை",
+        "கோயம்புத்தூர்",
+        "gandhipuram",
+        "rs puram",
+        "peelamedu"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "569"
+    },
+    {
+      "code": "TN-MDU",
+      "name": "Madurai",
+      "local_body_type": "corporation",
+      "local_body": "Madurai Corporation",
+      "aliases": [
+        "madurai",
+        "மதுரை",
+        "anna bus stand",
+        "mattuthavani",
+        "kk nagar madurai",
+        "simmakkal"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "578"
+    },
+    {
+      "code": "TN-TRY",
+      "name": "Tiruchirappalli",
+      "local_body_type": "corporation",
+      "local_body": "Tiruchirappalli City Corporation",
+      "aliases": [
+        "trichy",
+        "tiruchirappalli",
+        "திருச்சி",
+        "srirangam",
+        "thillai nagar"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "591"
+    },
+    {
+      "code": "TN-SLM",
+      "name": "Salem",
+      "local_body_type": "corporation",
+      "local_body": "Salem City Municipal Corporation",
+      "aliases": [
+        "salem",
+        "சேலம்",
+        "hasthampatti",
+        "ammapet"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "584"
+    },
+    {
+      "code": "TN-TNV",
+      "name": "Tirunelveli",
+      "local_body_type": "corporation",
+      "local_body": "Tirunelveli Corporation",
+      "aliases": [
+        "tirunelveli",
+        "nellai",
+        "நெல்லை",
+        "திருநெல்வேலி",
+        "palayamkottai"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "592"
+    },
+    {
+      "code": "TN-ERD",
+      "name": "Erode",
+      "local_body_type": "corporation",
+      "local_body": "Erode City Municipal Corporation",
+      "aliases": [
+        "erode",
+        "ஈரோடு",
+        "perundurai"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "573"
+    },
+    {
+      "code": "TN-VLR",
+      "name": "Vellore",
+      "local_body_type": "corporation",
+      "local_body": "Vellore Corporation",
+      "aliases": [
+        "vellore",
+        "வேலூர்",
+        "katpadi"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "595"
+    },
+    {
+      "code": "TN-THJ",
+      "name": "Thanjavur",
+      "local_body_type": "corporation",
+      "local_body": "Thanjavur City Municipal Corporation",
+      "aliases": [
+        "thanjavur",
+        "tanjore",
+        "தஞ்சாவூர்",
+        "தஞ்சை"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "586"
+    },
+    {
+      "code": "TN-TUT",
+      "name": "Thoothukudi",
+      "local_body_type": "corporation",
+      "local_body": "Thoothukudi Corporation",
+      "aliases": [
+        "thoothukudi",
+        "tuticorin",
+        "தூத்துக்குடி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "594"
+    },
+    {
+      "code": "TN-TUP",
+      "name": "Tiruppur",
+      "local_body_type": "corporation",
+      "local_body": "Tiruppur City Municipal Corporation",
+      "aliases": [
+        "tiruppur",
+        "திருப்பூர்",
+        "avinashi"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "634"
+    },
+    {
+      "code": "TN-DGL",
+      "name": "Dindigul",
+      "local_body_type": "corporation",
+      "local_body": "Dindigul Corporation",
+      "aliases": [
+        "dindigul",
+        "திண்டுக்கல்",
+        "palani"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "572"
+    },
+    {
+      "code": "TN-CGL",
+      "name": "Chengalpattu",
+      "local_body_type": "corporation",
+      "local_body": "Tambaram City Municipal Corporation / Chengalpattu",
+      "aliases": [
+        "chengalpattu",
+        "tambaram",
+        "தாம்பரம்",
+        "செங்கல்பட்டு",
+        "pallavaram"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "730"
+    },
+    {
+      "code": "TN-KPM",
+      "name": "Kancheepuram",
+      "local_body_type": "corporation",
+      "local_body": "Kancheepuram Corporation",
+      "aliases": [
+        "kancheepuram",
+        "kanchipuram",
+        "காஞ்சிபுரம்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "574"
+    },
+    {
+      "code": "TN-TVL",
+      "name": "Tiruvallur",
+      "local_body_type": "corporation",
+      "local_body": "Avadi Corporation / Tiruvallur",
+      "aliases": [
+        "tiruvallur",
+        "avadi",
+        "திருவள்ளூர்",
+        "ஆவடி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "589"
+    },
+    {
+      "code": "TN-KKM",
+      "name": "Kanniyakumari",
+      "local_body_type": "corporation",
+      "local_body": "Nagercoil Corporation",
+      "aliases": [
+        "kanniyakumari",
+        "kanyakumari",
+        "nagercoil",
+        "கன்னியாகுமரி",
+        "நாகர்கோவில்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "575"
+    },
+    {
+      "code": "TN-CDL",
+      "name": "Cuddalore",
+      "local_body_type": "corporation",
+      "local_body": "Cuddalore Corporation",
+      "aliases": [
+        "cuddalore",
+        "கடலூர்",
+        "chidambaram"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "570"
+    },
+    {
+      "code": "TN-KRR",
+      "name": "Karur",
+      "local_body_type": "corporation",
+      "local_body": "Karur Corporation",
+      "aliases": [
+        "karur",
+        "கரூர்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "576"
+    },
+    {
+      "code": "TN-KGI",
+      "name": "Krishnagiri",
+      "local_body_type": "corporation",
+      "local_body": "Hosur Corporation / Krishnagiri",
+      "aliases": [
+        "krishnagiri",
+        "hosur",
+        "கிருஷ்ணகிரி",
+        "ஓசூர்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "577"
+    },
+    {
+      "code": "TN-SVK",
+      "name": "Sivaganga",
+      "local_body_type": "corporation",
+      "local_body": "Karaikudi Corporation / Sivaganga",
+      "aliases": [
+        "sivaganga",
+        "karaikudi",
+        "சிவகங்கை",
+        "காரைக்குடி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "585"
+    },
+    {
+      "code": "TN-NKL",
+      "name": "Namakkal",
+      "local_body_type": "corporation",
+      "local_body": "Namakkal Corporation",
+      "aliases": [
+        "namakkal",
+        "நாமக்கல்",
+        "rasipuram"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "580"
+    },
+    {
+      "code": "TN-PDK",
+      "name": "Pudukkottai",
+      "local_body_type": "corporation",
+      "local_body": "Pudukkottai Corporation",
+      "aliases": [
+        "pudukkottai",
+        "புதுக்கோட்டை"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "582"
+    },
+    {
+      "code": "TN-TVM",
+      "name": "Tiruvannamalai",
+      "local_body_type": "corporation",
+      "local_body": "Tiruvannamalai Corporation",
+      "aliases": [
+        "tiruvannamalai",
+        "திருவண்ணாமலை"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "593"
+    },
+    {
+      "code": "TN-ARI",
+      "name": "Ariyalur",
+      "local_body_type": "municipality",
+      "local_body": "Ariyalur Municipality",
+      "aliases": [
+        "ariyalur",
+        "அரியலூர்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "610"
+    },
+    {
+      "code": "TN-DPI",
+      "name": "Dharmapuri",
+      "local_body_type": "municipality",
+      "local_body": "Dharmapuri Municipality",
+      "aliases": [
+        "dharmapuri",
+        "தர்மபுரி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "571"
+    },
+    {
+      "code": "TN-KLK",
+      "name": "Kallakurichi",
+      "local_body_type": "municipality",
+      "local_body": "Kallakurichi Municipality",
+      "aliases": [
+        "kallakurichi",
+        "கள்ளக்குறிச்சி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "729"
+    },
+    {
+      "code": "TN-MYL",
+      "name": "Mayiladuthurai",
+      "local_body_type": "municipality",
+      "local_body": "Mayiladuthurai Municipality",
+      "aliases": [
+        "mayiladuthurai",
+        "மயிலாடுதுறை"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "735"
+    },
+    {
+      "code": "TN-NGP",
+      "name": "Nagapattinam",
+      "local_body_type": "municipality",
+      "local_body": "Nagapattinam Municipality",
+      "aliases": [
+        "nagapattinam",
+        "நாகப்பட்டினம்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "579"
+    },
+    {
+      "code": "TN-NLG",
+      "name": "Nilgiris",
+      "local_body_type": "municipality",
+      "local_body": "Udhagamandalam (Ooty) Municipality",
+      "aliases": [
+        "nilgiris",
+        "ooty",
+        "udhagamandalam",
+        "நீலகிரி",
+        "ஊட்டி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "587"
+    },
+    {
+      "code": "TN-PBL",
+      "name": "Perambalur",
+      "local_body_type": "municipality",
+      "local_body": "Perambalur Municipality",
+      "aliases": [
+        "perambalur",
+        "பெரம்பலூர்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "581"
+    },
+    {
+      "code": "TN-RMD",
+      "name": "Ramanathapuram",
+      "local_body_type": "municipality",
+      "local_body": "Ramanathapuram Municipality",
+      "aliases": [
+        "ramanathapuram",
+        "ramnad",
+        "ராமநாதபுரம்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "583"
+    },
+    {
+      "code": "TN-RNP",
+      "name": "Ranipet",
+      "local_body_type": "municipality",
+      "local_body": "Ranipet Municipality",
+      "aliases": [
+        "ranipet",
+        "ராணிப்பேட்டை"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "731"
+    },
+    {
+      "code": "TN-TKS",
+      "name": "Tenkasi",
+      "local_body_type": "municipality",
+      "local_body": "Tenkasi Municipality",
+      "aliases": [
+        "tenkasi",
+        "தென்காசி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "733"
+    },
+    {
+      "code": "TN-THN",
+      "name": "Theni",
+      "local_body_type": "municipality",
+      "local_body": "Theni-Allinagaram Municipality",
+      "aliases": [
+        "theni",
+        "தேனி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "588"
+    },
+    {
+      "code": "TN-TPT",
+      "name": "Tirupathur",
+      "local_body_type": "municipality",
+      "local_body": "Tirupathur Municipality",
+      "aliases": [
+        "tirupathur",
+        "திருப்பத்தூர்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "732"
+    },
+    {
+      "code": "TN-TVR",
+      "name": "Tiruvarur",
+      "local_body_type": "municipality",
+      "local_body": "Tiruvarur Municipality",
+      "aliases": [
+        "tiruvarur",
+        "திருவாரூர்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "590"
+    },
+    {
+      "code": "TN-VPM",
+      "name": "Viluppuram",
+      "local_body_type": "municipality",
+      "local_body": "Viluppuram Municipality",
+      "aliases": [
+        "viluppuram",
+        "villupuram",
+        "விழுப்புரம்"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "596"
+    },
+    {
+      "code": "TN-VNR",
+      "name": "Virudhunagar",
+      "local_body_type": "municipality",
+      "local_body": "Virudhunagar / Sivakasi Municipality",
+      "aliases": [
+        "virudhunagar",
+        "sivakasi",
+        "விருதுநகர்",
+        "சிவகாசி"
+      ],
+      "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+      "retrieved_at": "2026-11-28",
+      "district_lgd": "597"
+    }
+  ],
+  "source": "https://lokbhavan.tn.gov.in/districts-of-tamil-nadu/",
+  "retrieved_at": "2026-11-28"
+}

@@ -1,0 +1,9 @@
+# Dev and harness only. Never used on the VM. Never auto-loaded.
+# Use: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build -d
+services:
+  api:
+    environment:
+      NK_DEV_HARNESS: "1"
+  worker:
+    environment:
+      NK_DEV_TRACE: "1"

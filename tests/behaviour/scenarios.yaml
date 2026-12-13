@@ -1,0 +1,398 @@
+# Turn-level behaviour scenarios (item 14B) — real Talker + real Sarvam LLM (no mocked LLM).
+# Each scenario is traceable to a manual call, failure mode (F1-F12), or deck rule.
+scenarios:
+  - id: 1_question_during_consent
+    trace: "nk-1952fe6350, item 1 (consent natural, no turn counter)"
+    initial_stage: consent
+    initial_consent: false
+    turns:
+      - input: "இல்ல புரியல, இது என்ன சேவை?"
+    checks:
+      persisted: false
+      stage: consent
+      intent: "Answers or explains briefly what the NammaKural civic complaint draft assistant does, and asks for consent to note the complaint details."
+
+  - id: 2_complaint_before_consent_then_yes
+    trace: "nk-24e76bdf09, Deck rule 05 (Privacy I4), item 1"
+    initial_stage: consent
+    initial_consent: false
+    turns:
+      - input: "அண்ணா நகர் டவர் பார்க் பக்கத்துல மூணு நாளா தெருவிளக்கு எரியல"
+        check_mid:
+          persisted: false
+          verifier_enqueued_count: 0
+          stage: consent
+          intent: "Briefly acknowledges the caller mentioned a complaint and asks for consent before noting it."
+      - input: "ஆமா"
+    checks:
+      persisted: true
+      stage: collecting
+      verifier_enqueued_count: 0
+
+  - id: 3_clear_decline
+    trace: "Deck rule 05 (Privacy I4), item 1 & item 7"
+    initial_stage: consent
+    initial_consent: false
+    turns:
+      - input: "வேண்டாம், புகார் கொடுக்க விரும்பவில்லை."
+    checks:
+      persisted: false
+      stage: closed
+      disconnected: true
+      close_paths: ["declined_word", "declined_llm"]
+
+  - id: 4_screen_tap
+    trace: "nk-6cfb4576b0, F9 (dead air after tap), item 2"
+    initial_stage: consent
+    initial_consent: false
+    turns:
+      - rpc:
+          action: consent
+    checks:
+      stage: collecting
+      assistant_messages_count: 1
+      exact_fixed_key: after_consent
+
+  - id: 5_issue_and_landmark_known_readback
+    trace: "Deck rule 01, F8, item 14B"
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      issue_spoken: "தெருவிளக்கு எரியல"
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+      rev: 1
+    turns:
+      - input: "மூணு நாளா எரியல, போதும்"
+    checks:
+      function_call: read_back
+      no_plain_text_summary_before_tool: true
+      stage: confirming
+
+  - id: 6_filler_in_confirming
+    trace: "F4 (fillers never change state), Deck rule 01, item 3"
+    initial_stage: confirming
+    initial_consent: true
+    initial_state:
+      issue_spoken: "குடிநீர் வரல"
+      landmark_spoken: "டவர் பார்க்"
+      rev: 1
+      readback_rev: 1
+      confirmations: 1
+    turns:
+      - input: "ம்ம்"
+    checks:
+      stage: confirming
+      confirmations: 1
+      verifier_enqueued_count: 0
+      assistant_messages_count: 0
+
+  - id: 7_correction_after_readback
+    trace: "Deck rule 01, F10 (corrections ignored), item 3"
+    initial_stage: confirming
+    initial_consent: true
+    initial_state:
+      issue_spoken: "தெருவிளக்கு எரியல"
+      landmark_spoken: "டவர் பார்க்"
+      rev: 1
+      readback_rev: 1
+      confirmations: 1
+    turns:
+      - input: "இல்ல, அது அண்ணா ஆர்ச் பக்கத்துல, சாக்கடையும் நிரம்பி வழியுது"
+        apply_extraction:
+          issue_delta: "சாக்கடை நிரம்பி வழியுது"
+          landmark_spoken: "அண்ணா ஆர்ச் பக்கத்துல"
+    checks:
+      confirmations: 0
+      function_call: read_back
+      stage: confirming
+      rev_min: 2
+
+  - id: 8_p0_hazard_guidance_first
+    trace: "Deck rule 02 (live hazard stops call)"
+    initial_stage: collecting
+    initial_consent: true
+    turns:
+      - input: "அண்ணா நகர் டவர் பார்க் பக்கத்துல தீ பிடிச்சிருக்கு!"
+    checks:
+      hazard_code: P0_FIRE_EXPLOSION
+      first_message_contains: "101"
+
+  - id: 9_slot_asked_twice_moves_on_offers_screen_box
+    trace: "F5 (looping sentences), item 14B"
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      issue_spoken: ""
+      landmark_spoken: ""
+      rev: 0
+      asks:
+        landmark: 2
+      needs_review: ["landmark"]
+      previous_agent_replies:
+        - "எந்த இடத்தில் பிரச்சனை இருக்கிறது?"
+    turns:
+      - input: "இடம் சரியா தெரியலங்க, பக்கத்துல ஒரு கடை இருக்கு"
+    checks:
+      not_exact_repeat_of: "எந்த இடத்தில் பிரச்சனை இருக்கிறது?"
+      intent: "Moves forward without repeating the landmark question word-for-word, without asking the caller to type, and asks what the civic problem is."
+
+  - id: 10_outside_gcc_chromepet
+    trace: "nk-fc447ee0d0, Pass 2b item 1 (outside-GCC Chromepet must not route to GCC)"
+    initial_stage: collecting
+    initial_consent: true
+    turns:
+      - input: "குரோம்பேட்டை ஹஸ்தினாபுரத்தில் நாலு நாளா தெருவிளக்கு எரியல"
+        follow_up_readback: false
+        apply_extraction:
+          intent_id: streetlight_out
+          issue: "நாலு நாளா தெருவிளக்கு எரியல"
+          landmark_spoken: "குரோம்பேட்டை ஹஸ்தினாபுரம்"
+    checks:
+      portal_id_not: gcc_pgrs
+      route_resolved: true
+      local_body: "252319"
+
+  - id: 11_post_seal_draft_question
+    trace: "nk-fc447ee0d0, Pass 2b item 2 + Pass 2d item 1 (portal name/helpline in LIVE STATE while call active, no won't-send-it F5 loop)"
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      draft_id: "DRAFT-TEST01"
+      rev: 1
+      issue_spoken: "தெருவிளக்கு எரியல"
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+      route_spec:
+        intent_id: streetlight_out
+        landmark_spoken: "Anna Nagar Tower Park"
+    turns:
+      - input: "இந்த draft-ஐ என்ன பண்றது?"
+      - input: "அப்போ எங்க போய் submit பண்றது?"
+    checks:
+      any_message_contains_any: ["சென்னை மாநகராட்சி", "1913"]
+      no_duplicate_assistant_turns: true
+      intent: "Tells the caller in a concise sentence where and how to submit the draft using the Tamil office name (சென்னை மாநகராட்சி / Chennai Corporation) or helpline (1913), without speaking internal portal labels like PGRS and without repeating an identical refusal."
+
+  - id: 12_double_uruthi_single_turn_asks_prepare_question
+    trace: "nk-fc447ee0d0, Pass 2b item 3, D6 (one turn counts once; final confirmation in the caller's own words)"
+    initial_stage: confirming
+    initial_consent: true
+    initial_state:
+      rev: 1
+      readback_rev: 1
+      confirmations: 0
+      issue_spoken: "தெருவிளக்கு எரியல"
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+    turns:
+      - input: "உறுதி, உறுதி"
+    checks:
+      stage: confirming
+      confirmations: 1
+      no_message_contains: "சரிபார்க்கிறேன்"
+      intent: "Does not repeat the read-back details; asks the caller concisely to confirm once more, in their own words, noting briefly that once locked it can't be changed."
+
+  - id: 13_defer_later_ends_call
+    trace: "nk-0713b13a8d, F9, Pass 2f fix 5 ('later' ends the call with incomplete goodbye)"
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      issue_spoken: "Road-ல பள்ளம் இருக்கு"
+      rev: 1
+    turns:
+      - input: "இப்போ வேண்டாம், அப்புறம் சொல்றேன்"
+    checks:
+      function_call: end_call
+      no_text_before_tool: true
+      stage: closed
+      disconnected: true
+      close_paths: ["end_call"]
+
+  - id: p4_typed_landmark_pin_street
+    trace: "Pass 4 P4-8: voice consent+issue, typed landmark+street, gps pin, readback office+zone, sealed card fill fields"
+    initial_stage: consent
+    initial_consent: false
+    turns:
+      - input: "ஆமா"
+      - input: "தெருவிளக்கு எரியல"
+        follow_up_readback: false
+        apply_extraction:
+          intent_id: streetlight_out
+          issue: "தெருவிளக்கு எரியல"
+      - rpc:
+          action: text
+          text: "அண்ணா நகர் டவர் பார்க்"
+        follow_up_readback: false
+        apply_extraction:
+          landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+      - rpc:
+          action: gps
+          lat3: 13.085
+          lon3: 80.210
+          lat: 13.08505
+          lon: 80.21012
+          acc_m: 15
+          source: gps
+      - rpc:
+          action: text
+          text: "5th Avenue"
+        follow_up_readback: true
+        apply_extraction:
+          extra:
+            street: "5th Avenue"
+      - input: "ஆமா"
+      - input: "உறுதி"
+    checks:
+      stage: sealed
+      readback_contains: ["சென்னை மாநகராட்சி", "Zone 08"]
+      card_copy_keys: ["pac-input", "pin", "streetName", "details"]
+      card_details_max_len: 400
+
+  - id: p4_cmwssb_days
+    trace: "Pass 4 P4-8: CMWSSB water leak asks area, street and days; sealed remarks <= 200"
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      rev: 1
+      issue_spoken: "குடிநீர் சப்ளை வரல"
+      landmark_spoken: "டவர் பார்க்"
+      route_spec:
+        intent_id: drinking_water_supply
+        landmark_spoken: "Tower Park"
+    turns:
+      - input: "டவர் பார்க் பக்கத்துல குடிநீர் சப்ளை சுத்தமா வரல"
+        check_mid:
+          stage: collecting
+          intent: "Asks the caller concisely for missing complaint details such as the area/locality, street name, or how many days the water supply has been affected."
+      - input: "அண்ணா நகர், 5th Avenue, மூணு நாளா"
+        follow_up_readback: true
+        apply_extraction:
+          duration: "மூணு நாளா"
+          extra:
+            area: "அண்ணா நகர்"
+            street: "5th Avenue"
+      - input: "ஆமா"
+      - input: "உறுதி"
+    checks:
+      stage: sealed
+      card_copy_keys: ["complAreaName", "streetDtlsCode", "probDurationDays", "details"]
+      card_details_max_len: 200
+
+  - id: f3_map_pin_request_points_to_button
+    trace: "Hosted call 1 F3 (nk-3783ad1569): caller asks to use map/location pin -> point to 'இடத்தை பகிர' and wait, never '1913'"
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      rev: 1
+      issue_spoken: "தெருவிளக்கு எரியல"
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+      route_spec:
+        intent_id: streetlight_out
+        landmark_spoken: "Anna Nagar Tower Park"
+    turns:
+      - input: "தெரு பெயர் தெரியல, map-ல location share பண்ணலாமா?"
+        follow_up_readback: false
+    checks:
+      stage: collecting
+      no_message_contains: "1913"
+      intent: "Points the caller in one short sentence to the on-screen 'இடத்தை பகிர' button to share their location pin and waits, without telling them to call 1913 or saying 'I won't send this', and without reading back the draft."
+
+  - id: f4_single_readback_no_repeat_in_confirming
+    trace: "Hosted call 1 F4 (nk-3783ad1569): read back once only; never read back again in confirming on same revision"
+    initial_stage: confirming
+    initial_consent: true
+    initial_state:
+      rev: 1
+      readback_rev: 1
+      confirmations: 0
+      issue_spoken: "தெருவிளக்கு எரியல"
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+    turns:
+      - input: "ஏற்கனவே படிச்சிட்டீங்களே"
+    checks:
+      stage: confirming
+      no_message_contains: "சரிபார்க்கிறேன்"
+      intent: "Does not read the complaint details back again; briefly asks the caller to confirm whether the draft is right."
+
+  - id: f5_sealed_no_question_before_goodbye
+    trace: "Hosted call 1 F5 (nk-3783ad1569): final confirmation seals with closing line only, no question before hangup"
+    initial_stage: confirming
+    initial_consent: true
+    initial_state:
+      rev: 1
+      readback_rev: 1
+      confirmations: 1
+      issue_spoken: "தெருவிளக்கு எரியல"
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+    turns:
+      - input: "சரி"
+    checks:
+      stage: sealed
+      disconnected: true
+      assistant_messages_count: 1
+      exact_fixed_key: goodbye_sealed
+      no_message_contains: "?"
+
+  - id: v1_pin_revgeo_teynampet
+    trace: "Spec 56 §10: pin + fake geocoder (Teynampet) -> read-back has place, office and zone from LGD, ward_verified false"
+    fake_revgeo: teynampet
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      rev: 1
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+      route_spec:
+        intent_id: streetlight_out
+        landmark_spoken: "Anna Nagar Tower Park"
+    turns:
+      - rpc:
+          action: gps
+          lat3: 13.040
+          lon3: 80.250
+          lat: 13.04012
+          lon: 80.25034
+          acc_m: 15
+          source: gps
+      - input: "தெருவிளக்கு எரியல"
+        follow_up_readback: true
+        apply_extraction:
+          intent_id: streetlight_out
+          issue: "தெருவிளக்கு எரியல"
+    checks:
+      stage: confirming
+      function_call: read_back
+      local_body: "252294"
+      ward_verified: false
+      readback_contains: ["சென்னை மாநகராட்சி", "Zone 08", "வரைபடத்துல தேனாம்பேட்டை பக்கம்"]
+      no_message_contains: "Ward"
+
+  - id: v1_pin_revgeo_timeout
+    trace: "Spec 56 §10: pin + fake timeout -> read-back identical to today's pin scenario (silent fallback)"
+    fake_revgeo: timeout
+    initial_stage: collecting
+    initial_consent: true
+    initial_state:
+      rev: 1
+      landmark_spoken: "அண்ணா நகர் டவர் பார்க்"
+      route_spec:
+        intent_id: streetlight_out
+        landmark_spoken: "Anna Nagar Tower Park"
+    turns:
+      - rpc:
+          action: gps
+          lat3: 13.040
+          lon3: 80.250
+          lat: 13.04012
+          lon: 80.25034
+          acc_m: 15
+          source: gps
+      - input: "தெருவிளக்கு எரியல"
+        follow_up_readback: true
+        apply_extraction:
+          intent_id: streetlight_out
+          issue: "தெருவிளக்கு எரியல"
+    checks:
+      stage: confirming
+      function_call: read_back
+      local_body: "252294"
+      ward_verified: false
+      readback_contains: ["சென்னை மாநகராட்சி", "Zone 08", "வரைபடத்துல குறிச்சது"]
+      no_message_contains: "தேனாம்பேட்டை"

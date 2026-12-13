@@ -1,0 +1,29 @@
+{
+  "source": "13a-gcc-pgrs-categories-2026-12-06.json",
+  "groups": {
+    "10": "Street Light",
+    "11": "Park and Playground",
+    "12": "Public Toilet",
+    "13": "Building Plan Permission",
+    "16": "General",
+    "17": "Garbage",
+    "18": "Road and Footpath",
+    "19": "Public Health",
+    "20": "Water Stagnation"
+  },
+  "subtypes": {
+    "97": "Removal of Garbage",
+    "108": "Burning of Garbage",
+    "112": "Pot hole fill up / Repairs to the damaged surface",
+    "118": "Mosquito Menace",
+    "119": "Street Dogs",
+    "138": "Stagnation of Water",
+    "142": "Repairs to Storm Water Drain",
+    "146": "Non burning of Street lights",
+    "147": "Electric shock due to street light",
+    "152": "Removal of Fallen Trees",
+    "165": "Unauthorized / Illegal Construction",
+    "181": "Encroachment on the Public Property",
+    "439": "Toilets not in use/ closed"
+  }
+}

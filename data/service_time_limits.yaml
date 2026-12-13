@@ -1,0 +1,46 @@
+# Official Tamil Nadu civic service time limits (F-4 / P13).
+# ONLY hub-checked primary sources are included here (TNERC, CMWSSB, CM Helpline 1100).
+# Unverified municipal charters and 404 GCC charter PDFs are intentionally excluded.
+version: "2026-12-10"
+sources:
+  tnerc:
+    verified_by_hub: true
+    department: TNPDCL / TNERC
+    citation: "TNERC Distribution Standards of Performance Regulations, 2004 (amended to 31.03.2024; TNERC/SPR/9/1-13, TN Gazette No. 8 dated 21.02.2024)"
+    source_url: "http://exam.tnebnet.org/exambooks/TO1D.pdf"
+    compensation_per_6h_inr: 100
+    compensation_cap_inr: 2000
+    restoration_hours:
+      ht_supply_failure: {corporation: 1, municipality: 3, rural: 6, hill: 12}
+      transformer_or_lt_line: {corporation: 2, municipality: 4, rural: 6, hill: 12}
+      distribution_transformer: {corporation: 24, municipality: 48, rural: 48, hill: 48}
+      fuse_off_call: {corporation: 3, municipality: 9, rural: 12, hill: 24}
+    intimation_hours: 1
+    defective_meter_replace_days: 7
+    voltage_written_reply_days: 10
+    escalation: ["Designated Officer", "Higher Officer", "CGRF", "Electricity Ombudsman"]
+
+  cmwssb:
+    verified_by_hub: true
+    department: CMWSSB (Chennai Metro Water)
+    citation: "CMWSSB Citizen's Charter (2021), Sec. 5.C, 5.D, 5.E, 5.F"
+    source_url: "https://cmwssb-dev.interlaceindia.com/cmwssb_cms_gigw/citizencharter"
+    water_leak_service_line_days: 3
+    water_leak_distribution_main_days: 5
+    water_leak_transmission_main_days: 7
+    water_contamination_days: {identified: 7, otherwise: 15}
+    no_water_supply_days: 5
+    sewer_house_block_days: 2
+    sewer_mains_block_days: 4
+    sewer_damaged_line_days: 20
+    free_street_tanker_hours: 4
+    escalation: ["Depot Engineer / SAO", "DAE", "AE", "SE", "Chief Engineer"]
+
+  cm_helpline:
+    verified_by_hub: true
+    department: Mudhalvarin Mugavari / CM Helpline 1100
+    citation: "G.O. (Ms.) No. 99, P&AR (A) Dept (21.09.2015) and G.O. (Ms.) No. 944, Public (Spl-A) Dept (03.11.2021)"
+    source_url: "https://cms.tn.gov.in/cms_migrated/document/GO/par_e_99_2015.pdf"
+    acknowledgement_days: 3
+    disposal_days: 30
+    escalation: ["Assigned District Official", "Higher Authority Appeal", "District Collector", "HoD / Secretary", "Chief Secretary"]

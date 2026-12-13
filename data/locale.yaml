@@ -1,0 +1,881 @@
+locale_id: tamil_tanglish_chennai
+language_code: ta-IN
+version: 2.0.0
+
+keyterms:
+  - CMWSSB
+  - தெருவிளக்கு
+  - எரியல # pending O4
+  - எரியலை # pending O4
+  - எரியவில்லை # pending O4
+  - Metro Water
+  - மெட்ரோ வாட்டர்
+  - குடிநீர்
+  - EB
+  - மின் கம்பி
+  - கரண்ட் கம்பி
+  - மழை தண்ணி # pending O4
+  - மழைநீர் # pending O4
+  - வெள்ளம் # pending O4
+
+# Model speech only. Fixed read-back and receipt lines bypass this guard.
+llm_output_block_patterns:
+  - '\blive\s+state\b'
+  - '\bzone\s+[0-9]{1,2}\b'
+  - '\b[a-z][a-z0-9_]*\s*='
+  - '\b(?:issue_spoken|landmark_spoken|ready_for_readback|pending_extraction|p0_active|awaiting_consent|awaiting_final_confirmation|draft_already_sealed|readback_rev|needs_review|never_repeat_exact|slots_in_needs_review)\b'
+
+landmark_negation_patterns:
+  - "(?i)(?:no[, ]+)?not\\s+(?P<old>.+?)(?:[,;—]?\\s+(?:it['’]s|it is|instead)\\s+(?P<new>.+))?"
+  # pending O4
+  - '(?P<old>.+?)\s+(?:இல்லை|இல்ல|கிடையாது)(?![\w\u0B80-\u0BFF])(?:[,;—]\s*|\s+)?(?P<new>.*)'
+
+fillers:
+  - ஆ
+  - அ
+  - ஆஹ்
+  - ஹா
+  - ம்
+  - ம்ம்
+  - ஹலோ
+  - hello
+  - hi
+  - uh
+  - um
+  - ah
+  - aah
+  - aa
+  - hm
+  - hmm
+  - haa
+  - ok
+  - okay
+  - mm
+  - uh huh
+
+silent_fillers:
+  - ம்ம்
+  - ம்
+  - ஆ
+  - அ
+  - mm
+  - hmm
+  - uh
+  - um
+  - ah
+  - uh huh
+
+clarification_words:
+  - புரியல
+  - புரியலை
+  - புரியவில்லை
+  - கேட்கல
+  - கேக்கல
+  - கேட்கவில்லை
+  - என்ன
+  - மறுபடியும்
+  - பொறுங்க
+  - ஹலோ
+  - hello
+  - what
+  - repeat
+  - understand
+  - hear
+  - wait
+  - sorry
+  - pardon
+
+soft_no_words:
+  - இல்ல
+  - இல்லை
+  - illa
+  - illai
+  - "no"
+  - nope
+
+hesitation_words:
+  - வந்து
+  - அந்த
+  - அப்புறம்
+  - um
+  - uh
+
+ward_keywords:
+  - ward
+  - வார்டு
+
+place_rules: # pending O4
+  locative_suffixes:
+    - த்துலயே
+    - த்துல
+    - த்தில்
+    - யிலிருந்து
+    - லிருந்து
+    - யில
+    - யில்
+    - ல்ல
+    - இல்
+    - லயே
+    - ல
+  am_suffix_prefixes:
+    - த்து
+    - த்தி
+  am_restore: ம்
+  district_markers:
+    - மாவட்டம்
+    - மாவட்டத்துல
+    - மாவட்டத்தில்
+    - district
+  tamil_folds: # pending O4
+    ள: ல
+    ழ: ல
+    ண: ன
+    ந: ன
+    ற: ர
+
+backchannels:
+  - ம்ம்
+  - ம்
+  - mm
+  - hmm
+  - uh-huh
+  - ok
+  - okay
+  - சரி
+  - சரிங்க
+  - ஆமா
+  - ஆமாங்க
+  - seri
+  - sari
+  - aama
+  - சொல்லுங்க # pending O4
+
+stop_cues:
+  - நிறுத்துங்க
+  - நிறுத்து
+  - stop
+  - இல்ல இல்ல
+  - illa illa
+  - பொறுங்க
+  - wait
+
+consent_words:
+  "yes":
+    - ஆமா
+    - ஆமாம்
+    - ஆமாங்க
+    - ஆம்
+    - சரி
+    - சரிங்க
+    - சரிதான்
+    - சம்மதம்
+    - aama
+    - ama
+    - aamam
+    - amam
+    - sari
+    - seri
+    - sammadham
+    - "yes"
+    - ok
+    - okay
+    - sure
+    - agree
+    - ok fine
+  "no":
+    - "no"
+    - nope
+    - venda
+    - vendam
+    - venam
+    - illa
+    - illai
+    - வேண்டாம்
+    - வேணாம்
+    - இல்ல
+    - இல்லை
+    - முடியாது
+    - சம்மதம் இல்லை
+
+# Confirmation words, any dialect or slang (D6). Caller's words only.
+readback_accept_phrases:
+  - உறுதி
+  - முறுதி
+  - முருதி
+  - ஒழி
+  - ஒளிதி
+  - கன்ஃபார்ம்
+  - கன்பார்ம்
+  - uruthi
+  - urudhi
+  - confirm
+  - confirmed
+  - ஆமா
+  - ஆமாம்
+  - ஆமாங்க
+  - ஆம்
+  - ஏய் ஆமா
+  - ஏ ஆமா
+  - சரி
+  - சரிங்க
+  - கரெக்ட்
+  - aama
+  - aamam
+  - aamanga
+  - seri
+  - sari
+  - seringa
+  - ok
+  - okay
+  - "yes"
+  - correct
+  - right
+  - சரிதான்
+  - ஏன் ஆமா
+  - எல்லாம் சரி
+  - எல்லாம் சரியா இருக்கு
+  - சரியா இருக்கு
+  - பண்ணிடலாம்
+  - சம்மதம் # pending O4
+  - ஒப்புக்கிறேன் # pending O4
+  - சொல்லிட்டேனே # pending O4
+  - சரி சொல்லிட்டேன் # pending O4
+
+# A caller turn at the read-back containing one of these resets the approval (D27). Caller's words only.
+readback_reject_words:
+  - தப்பு
+  - தவறு
+  - இல்ல
+  - இல்லை
+  - இல்லைங்க # pending O4
+  - இல்ல இல்ல
+  - வேண்டாம்
+  - மாத்து
+  - மாத்துங்க
+  - மாற்று
+  - நிறுத்துங்க
+  - நிறுத்து
+  - illa
+  - illai
+  - "no"
+  - wrong
+  - change
+  - stop
+
+# Caller phrases that defer/stop the call during confirming (2g C2). Caller's words only.
+defer_phrases:
+  - இப்ப வேண்டாம்
+  - இப்போ வேண்டாம்
+  - அப்புறம் சொல்றேன்
+  - அப்புறம் பாத்துக்கலாம்
+  - பிறகு
+  - later
+  - போதும்
+
+# Caller phrases saying they don't know a non-issue detail like street name (F3).
+dont_know_phrases:
+  - தெரியல
+  - தெரியலையே # pending O4
+  - தெரியலங்க # pending O4
+  - தெரியாது
+  - தெரியவில்லை
+  - ஞாபகம் இல்ல
+  - நினைவில்ல
+  - don't know
+  - dont know
+  - not sure
+  - no idea
+
+# LLM phrases that ask to confirm the draft before read_back has played (P6-3 / F47).
+confirm_ask_phrases:
+  - வரைவு சரியா இருக்கா # pending O4
+  - வரைவு சரியா # pending O4
+  - இது சரியா இருக்கா # pending O4
+  - இது சரியா # pending O4
+  - சரியா இருக்கா # pending O4
+  - உறுதிப்படுத்தலாமா # pending O4
+  - உறுதி பண்ணலாமா # pending O4
+  - confirm பண்ணலாமா # pending O4
+  - is the draft right
+  - is that right
+  - is this right
+  - shall i confirm
+
+# LLM phrases that re-ask consent after consent was already granted (P6-11 / F55).
+consent_ask_phrases:
+  - சம்மதமா # pending O4
+  - சம்மதம் தரீங்களா # pending O4
+  - குறிச்சுக்கலாமா # pending O4
+  - பதிவு செய்ய சம்மதமா # pending O4
+  - do you agree
+  - do you consent
+  - may i note your complaint
+
+# Caller phrases confirming safety or wanting to continue after a P0 hazard alert (P6-11 / P6-12).
+p0_safe_phrases:
+  - பாதுகாப்பா # pending O4
+  - பாதுகாப்பாக # pending O4
+  - பாதுகாப்பாதான் # pending O4
+  - சேஃப் # pending O4
+  - சேப்பா # pending O4
+  - தொடரலாம் # pending O4
+  - தொடருங்க # pending O4
+  - புகாரை சொல்லலாம் # pending O4
+  - safe
+  - i'm safe
+  - im safe
+  - continue
+  - proceed
+
+# Cues in assistant replies to tag asked_slot on assistant_message metrics rows (P6-8 / F52b).
+slot_ask_cues:
+  street:
+    - தெரு # pending O4
+    - ரோடு # pending O4
+    - சாலை # pending O4
+    - street
+    - road
+  landmark:
+    - அடையாளம் # pending O4
+    - எந்த இடம் # pending O4
+    - இடம் # pending O4
+    - எங்கே # pending O4
+    - எங்க # pending O4
+    - landmark
+    - location
+  area:
+    - பகுதி # pending O4
+    - ஊர் # pending O4
+    - area
+    - locality
+  duration:
+    - எத்தனை நாள் # pending O4
+    - எத்தனை நாளா # pending O4
+    - எவ்வளவு நாள் # pending O4
+    - எப்போ # pending O4
+    - எப்போது # pending O4
+    - since when
+    - how long
+  issue:
+    - என்ன பிரச்சனை # pending O4
+    - பிரச்சனை # pending O4
+    - என்ன ஆச்சு # pending O4
+    - problem
+    - issue
+
+# Caller phrases asking to use the on-screen map/location pin (F3).
+pin_request_phrases:
+  - map
+  - pin
+  - location
+  - share
+  - வரைபடம்
+  - இடத்தை பகிர
+  - இடம் பகிர
+  - பின்
+  - லொகேஷன்
+  - மேப்
+
+# Spatial/place cues for appending caller additions to a filled landmark (P6-13 / F60).
+landmark_addition_cues:
+  - கடை # pending O4
+  - கடைக்கு # pending O4
+  - கடையின் # pending O4
+  - பக்கத்துல # pending O4
+  - பக்கத்தில் # pending O4
+  - பக்கம் # pending O4
+  - எதிரில் # pending O4
+  - எதிர்ல # pending O4
+  - முன்னாடி # pending O4
+  - பின்னாடி # pending O4
+  - பின்பக்கம் # pending O4
+  - கிட்ட # pending O4
+  - அருகில் # pending O4
+  - அருகே # pending O4
+  - இடது # pending O4
+  - வலது # pending O4
+  - திரும்புற # pending O4
+  - திருப்பம் # pending O4
+  - கோவில் # pending O4
+  - கோயில் # pending O4
+  - மசூதி # pending O4
+  - சர்ச் # pending O4
+  - பள்ளி # pending O4
+  - மருத்துவமனை # pending O4
+  - வங்கி # pending O4
+  - பார்க் # pending O4
+  - மால் # pending O4
+  - சிக்னல் # pending O4
+  - கேட் # pending O4
+  - ரோடு # pending O4
+  - தெரு # pending O4
+  - சாலை # pending O4
+  - கிராஸ் # pending O4
+  - லேன் # pending O4
+  - left
+  - right
+  - turn
+  - opposite
+  - near
+  - beside
+  - behind
+  - corner
+  - signal
+  - gate
+  - shop
+  - bakery
+  - pharmacy
+  - hotel
+  - temple
+  - school
+  - hospital
+  - bank
+  - park
+  - mall
+  - road
+  - street
+  - cross
+  - lane
+  - junction
+
+landmark_lead_skip:
+  - ஆனா # pending O4
+  - ஆனால் # pending O4
+  - அது # pending O4
+  - இது # pending O4
+  - இல்ல # pending O4
+  - இல்லை # pending O4
+  - இல்லைங்க # pending O4
+  - ம் # pending O4
+  - சரி # pending O4
+  - அந்த # pending O4
+  - மறுபடியும் # pending O4
+  - அடையாளம் # pending O4
+  - but
+  - exactly
+  - landmark
+  - "no"
+  - "yes"
+  - ok
+  - okay
+
+# Relative/directional/shop cues used to distinguish a landmark addition from a full place replacement (P6-13).
+landmark_relative_cues:
+  - கடை # pending O4
+  - கடைக்கு # pending O4
+  - பக்கத்துல # pending O4
+  - பக்கத்தில் # pending O4
+  - பக்கம் # pending O4
+  - எதிரில் # pending O4
+  - எதிர்ல # pending O4
+  - முன்னாடி # pending O4
+  - பின்னாடி # pending O4
+  - பின்பக்கம் # pending O4
+  - கிட்ட # pending O4
+  - அருகில் # pending O4
+  - அருகே # pending O4
+  - இடது # pending O4
+  - வலது # pending O4
+  - திரும்புற # pending O4
+  - திருப்பம் # pending O4
+  - left
+  - right
+  - turn
+  - opposite
+  - near
+  - beside
+  - behind
+  - corner
+
+spoken_numbers:
+  zero: "0"
+  oh: "0"
+  poojyam: "0"
+  பூஜ்ஜியம்: "0"
+  பூஜ்யம்: "0"
+  சைபர்: "0"
+  ஜீரோ: "0"
+  one: "1"
+  onnu: "1"
+  ondru: "1"
+  ஒன்று: "1"
+  ஒண்ணு: "1"
+  ஒன்னு: "1"
+  two: "2"
+  rendu: "2"
+  irandu: "2"
+  இரண்டு: "2"
+  ரெண்டு: "2"
+  three: "3"
+  moonu: "3"
+  moondru: "3"
+  மூன்று: "3"
+  மூணு: "3"
+  four: "4"
+  naalu: "4"
+  naangu: "4"
+  நான்கு: "4"
+  நாலு: "4"
+  five: "5"
+  anju: "5"
+  ainthu: "5"
+  ஐந்து: "5"
+  அஞ்சு: "5"
+  six: "6"
+  aaru: "6"
+  ஆறு: "6"
+  seven: "7"
+  ezhu: "7"
+  yelu: "7"
+  ஏழு: "7"
+  eight: "8"
+  ettu: "8"
+  எட்டு: "8"
+  nine: "9"
+  onbathu: "9"
+  ombothu: "9"
+  ombodhu: "9"
+  ஒன்பது: "9"
+  ஒம்போது: "9"
+  double: DOUBLE
+  triple: TRIPLE
+
+
+# N3 (r3): whole-utterance answers meaning "I have no complaint" to the issue question (has_phrase whole=True)
+no_problem_phrases:
+  - nothing
+  - no problem
+  - no complaint
+  - no complaints
+  - no issue
+  - onnum illa
+  - onnumilla
+  - prachanai illa
+  - ஒண்ணுமில்ல # pending O4
+  - ஒண்ணுமில்லை # pending O4
+  - ஒண்ணும் இல்ல # pending O4
+  - ஒன்னுமில்ல # pending O4
+  - ஒன்னும் இல்ல # pending O4
+  - ஒன்னும் இல்லை # pending O4
+  - பிரச்சனை இல்ல # pending O4
+  - பிரச்சனை இல்லை # pending O4
+  - பிரச்சினை இல்லை # pending O4
+  - பிரச்சனை எதுவும் இல்ல # pending O4
+  - புகார் இல்ல # pending O4
+  - புகார் எதுவும் இல்ல # pending O4
+  - எதுவும் இல்ல # pending O4
+fixed_lines:
+  consent: "வணக்கம், நம்ம குரல் AI பேசுறேன். உங்க புகாரை குறிச்சுக்கலாமா?"
+  consent_with_recording: "வணக்கம், நம்ம குரல் AI பேசுறேன். உங்க புகாரை குறிச்சுக்கலாமா? அழைப்பு பதிவாகும்."
+  consent_reask: "உங்க புகாரை குறிச்சுக்கலாமா? ஆமா, வேண்டாம் சொல்லுங்க, இல்ல திரையில அழுத்துங்க."
+  after_consent: "நன்றி, உங்க பிரச்சனையையும் இடத்தையும் சொல்லுங்க."
+  nudge: "ஹலோ, நீங்க கேட்குறீங்களா? சொல்லுங்க."
+  nudge_cant_hear: "உங்க குரல் எனக்கு கேட்கல. கீழே டைப் பண்ணுங்க, இல்ல mic-ஐ சரிபாருங்க. I can't hear you, please type below or check your mic." # pending O4
+  no_problem: "சரிங்க, புகார் இல்லைன்னா பரவாயில்ல, எப்போ வேணும்னாலும் கூப்பிடலாம். ஏதாவது பிரச்சனை இருந்தா இப்போவே சொல்லுங்க." # pending O4
+  filing_safe: "இதை உங்கள் புகார் வரைவாக குறித்துக்கொண்டேன்."
+  goodbye_sealed: "நன்றி, உங்கள் புகார் வரைவு தயார். வணக்கம்." # pending native review (O4)
+  goodbye_declined: "சரிங்க, எந்த விவரமும் சேமிக்கப்படவில்லை. நன்றி, வணக்கம்."
+  goodbye_incomplete: "உங்கள் விவரங்களை மதிப்பாய்வுக்காக வரைவாக சேமித்துள்ளோம். நன்றி, வணக்கம்."
+  llm_filler: "ஒரு நிமிஷம்."
+  llm_apology: "மன்னிக்கவும், சிறிய தொழில்நுட்ப தாமதம். மறுபடியும் சொல்ல முடியுமா?"
+  pii_refusal_id: "அந்த நம்பர் நான் எடுத்துக்க மாட்டேன். போர்டல்-ல நீங்களே போடுங்க." # pending O4
+  pii_refusal_name_door: "உங்க பேரு, வீட்டு நம்பர் நான் எடுத்துக்க மாட்டேன்; போர்டல்-ல நீங்களே போடுங்க." # pending O4
+  confirm_tap_ack: "முதல் உறுதி கிடைச்சுது. இன்னொரு தடவை 'சரி'ன்னு சொல்லுங்க, இல்ல திரையில மறுபடி தட்டுங்க." # pending O4
+  confirm_ask: "வரைவு சரின்னா 'சரி'ன்னு சொல்லுங்க, இல்லன்னா என்ன மாத்தணும்னு சொல்லுங்க." # pending O4
+  second_confirm_ask: "இன்னொரு தடவை 'சரி'ன்னு சொன்னா வரைவு தயார்." # pending O4
+  p0_ask_details: "எந்த இடம், என்ன ஆச்சு?" # pending O4
+  readback_correct_ack: "சரி, திருத்தறேன்." # pending O4
+  off_scope: "மன்னிக்கவும், இதை நம்ம குரல்-ல பதிவு பண்ண முடியாது. தெருவிளக்கு, குப்பை, சாக்கடை, குடிநீர், சாலை மாதிரி உள்ளூர் குடிமைப் புகார்கள் மட்டும்தான் எடுக்கிறோம். Sorry, NammaKural only drafts local civic complaints like streetlights, garbage, drainage, water and roads." # pending O4
+  english_ask: "நான் தமிழ்லயும் Tanglish-லயும் பேசுவேன்; நடுவுல English words சொன்னா பரவாயில்லை. I work in Tamil and Tanglish, and English words are fine. சொல்லுங்க." # pending O4
+
+cue_lines: # r2 X3: caller phrase -> fixed_lines key, said at most once per call (primitives/post_readback.handle_pii_cue)
+  english_ask: ["speak english", "speak in english", "talk in english", "english please", "english la pesunga", "english la pesu", "english pesunga", "english la sollunga", "english theriyuma", "english ல பேசுங்க", "இங்கிலீஷ்ல பேசுங்க", "இங்கிலீஷ் ல பேசுங்க", "ஆங்கிலத்தில் பேசுங்க", "ஆங்கிலத்துல பேசுங்க"] # pending O4
+intent_labels_ta:
+  streetlight_out: "தெருவிளக்கு"
+  live_wire_fallen_pole: "மின்கம்பி ஆபத்து"
+  electricity_outage_voltage_meter_bill: "மின்சாரம்"
+  garbage_not_collected: "குப்பை"
+  drainage_sewage_overflow: "சாக்கடை / வடிகால்"
+  drinking_water_supply: "குடிநீர்"
+  road_damage_pothole: "சாலை பள்ளம்"
+  stray_animals: "தெரு நாய்"
+  mosquito_public_health: "கொசு / சுகாதாரம்"
+  ration_shop_pds: "ரேஷன் கடை"
+  encroachment: "ஆக்கிரமிப்பு"
+  fallen_dangerous_tree: "மரம் விழுந்தது"
+  illegal_construction: "சட்டவிரோத கட்டுமானம்"
+  bus_service: "பேருந்து சேவை"
+  pollution_burning: "புகை / மாசுபாடு"
+  public_toilet: "பொதுக் கழிப்பறை"
+  water_logging_flood: "மழைநீர் தேக்கம்"
+
+card_text:
+  default_subject_ta: "புகார்"
+  issue_label_ta: "பிரச்சனை"
+  landmark_label_ta: "இடம்"
+  street_label_ta: "தெரு பெயர்" # pending native review (O4)
+  area_label_ta: "பகுதி" # pending native review (O4)
+  duration_label_ta: "கால அளவு"
+  pin_label_ta: "வரைபடப் புள்ளி" # pending native review (O4)
+  attach_label_ta: "படங்கள்" # pending native review (O4)
+  draft_route_label_ta: "அலுவலகம்" # pending native review (O4)
+  fallback_landmark_ta: "குறிப்பிட்ட இடம்"
+  fallback_issue_ta: "உங்கள் புகார்"
+  unresolved_location_ta: "இடம் சரிபார்க்க வேண்டும்"
+  choose_on_portal_ta: "portal-ல தேர்வு செய்யுங்க" # pending O4
+  ward_unverified_ta: "வார்டு: போர்டல் உங்க pin-ல இருந்து கண்டுபிடிக்கும் · the portal finds the ward from your pin" # pending native review (O4)
+  readback_template: "சரிபார்க்கிறேன் — {office}{zone_part}: {landmark}{street_part}{pin_part} பகுதியில் {issue}{duration}. சரியா?" # pending native review (O4)
+  correction_duration_ack: "சரி, {duration}னு மாத்திட்டேன்." # pending O4
+  readback_pin_template: "சரிபார்க்கிறேன் — {office}: {pin}{spoken_place}, {issue}{duration}. சரியா?" # pending O4
+  pin_readback_ta: "நீங்க வரைபடத்துல குறிச்ச இடம்" # pending native review (O4)
+  pin_readback_near_ta: "வரைபடத்துல {near} பக்கம்" # pending native review (O4)
+  p0_urgent_prefixes:
+    P0_ELECTRICAL_HAZARD: "URGENT: live wire. "
+    P0_FLOOD_RESCUE: "URGENT: person trapped. "
+    P0_FIRE_EXPLOSION: "URGENT: fire hazard. "
+    P0_LPG_GAS_LEAK: "URGENT: gas leak. "
+    P0_MEDICAL_AMBULANCE: "URGENT: medical emergency. "
+    default: "URGENT: live hazard. "
+  gcc_details_template: "{urg}Subject: {issue_en} – {place_short}.{body_part}{req_part} Caller's words (Tamil): {issue}"
+  details_template:
+    gcc_pgrs: "{urg}Subject: {issue_en} – {place_short}.{body_part}{req_part} Caller's words (Tamil): {issue}"
+    cmwssb_gms: "{urg}Subject: {issue_en} – {place_short}{since_part}. Caller's words (Tamil): {issue}"
+    tnpdcl_minnagam: "{urg}Subject: {issue_en} – {place_short}.{body_part}{req_part} Caller's words (Tamil): {issue}"
+    twad_punal: "{urg}Subject: {issue_en} – {place_short}.{body_part}{req_part} Caller's words (Tamil): {issue}"
+    cm_helpline_1100: "{urg}Subject: {issue_en} – {place_short}.{body_pin_part}{req_part} Caller's words (Tamil): {issue}"
+  submission_note_template: "{office}-க்கு {helpline} அழைங்க, அல்லது போர்டல்-ல நீங்களே பதிவு செய்யுங்க." # pending native review (O4)
+  submission_note_portal_only: "{office} portal-ல நீங்களே பதிவு செய்யுங்க." # pending native review (O4)
+  card_headline: "வரைவு தயார் — நீங்களே அனுப்புங்க · Draft ready — you send it" # pending native review (O4)
+  whatsapp_menu_hint_ta: "WhatsApp-ல மெனு வந்தா, முதல்ல \"Hi\" அனுப்பி புகார் பிரிவைத் தேர்வு செஞ்சு, இந்த வரைவைப் பேஸ்ட் பண்ணுங்க." # pending native review (O4)
+  btn_whatsapp_ta: "WhatsApp-ல அனுப்புங்க" # pending native review (O4)
+  btn_portal_ta: "போர்டல் திறங்க" # pending native review (O4)
+  btn_call_ta: "அழைக்க" # pending native review (O4)
+  btn_copy_ta: "Copy" # pending native review (O4)
+  cmwssb_keep_ready_ta: "தெரு பெயர், பக்கத்து அடையாளம், எத்தனை நாளா பிரச்சனைன்னு சொல்லத் தயாரா வைங்க; முடிஞ்சா ஒரு போட்டோ." # pending native review (O4)
+  tnpdcl_keep_ready_ta: "தெரு பெயர், பக்கத்து அடையாளம், எப்போ இருந்து பிரச்சனைன்னு தயாரா வைங்க. கம்பி அறுந்தா கிட்ட போகாதீங்க — முதல்ல 1912 அல்லது 112 கூப்பிடுங்க." # pending native review (O4)
+  gcc_no_pin_hint_ta: "வரைபடத்துல {landmark} பக்கம் pin போடுங்க, அப்புறம் தெருவை தேர்ந்தெடுங்க" # pending O4
+  gcc_no_pin_hint_en: "Drop the pin near {landmark} on the map, then pick the street" # pending O4
+
+readback_clean:
+  max_issue_chars: 55
+  max_prefix_words: 4
+  locatives:
+    - பக்கத்துல
+    - பக்கத்தில்
+    - பக்கம்
+    - பின்னாடி
+    - பின்பக்கம்
+    - முன்னாடி
+    - எதிரில்
+    - கிட்ட
+    - அருகில்
+    - அருகே
+    - பகுதியில்
+    - பகுதி
+    - near
+    - behind
+    - opposite
+
+portals:
+  gcc_pgrs: ["GCC PGRS (Chennai)", "https://gccservices.in/pgr/registercomplaints", "1913"]
+  cmwssb_gms: ["CMWSSB Metro Water", "https://cms-cmwssb.tn.gov.in/#/portalcomplregistration", "1916"]
+  tnpdcl_minnagam: ["TNPDCL Minnagam", "https://ccms.tangedco.org/tangedco-public/", "94987 94987"]
+  tnpdcl_ccms: ["TNPDCL CCMS", "https://ccms.tangedco.org/tangedco-public/", "94987 94987"]
+  twad_punal: ["PUNAL (TWAD)", "https://punal.tn.gov.in/", "1916"]
+  tnpds: ["TNPDS Ration", "https://www.tnpds.gov.in/", "1967"]
+  cm_helpline_1100: ["CM Helpline 1100", "https://cmhelpline.tnega.org/portal/en/signin", "1100"]
+  ccmc_grievance: ["Coimbatore Corporation grievance", "https://grievance.smartccmc.com/Public/Newgrievance.aspx", ""]
+  ulb_madurai: ["Madurai Corporation grievance", "https://maduraipublic.grievancecell.org/", ""]
+  ulb_trichy: ["Tiruchirappalli Corporation grievance", "https://trichypublic.grievancecell.org/", ""]
+  mtc_149: ["MTC Chennai", "https://mtcbus.tn.gov.in/", "149"]
+  tnstc_bus: ["TNSTC Bus Service", "https://www.tnstc.in/", ""]
+
+portal_names_ta: # pending native review (O4)
+  gcc_pgrs: "சென்னை மாநகராட்சி"
+  cmwssb_gms: "மெட்ரோ வாட்டர்"
+  tnpdcl_minnagam: "மின்வாரியம்"
+  tnpdcl_ccms: "மின்வாரியம்"
+  twad_punal: "புனல் குடிநீர் வாரியம்"
+  tnpds: "ரேஷன் துறை"
+  cm_helpline_1100: "முதல்வர் உதவி மையம் 1100"
+  ccmc_grievance: "கோயம்புத்தூர் மாநகராட்சி"
+  ulb_madurai: "மதுரை மாநகராட்சி"
+  ulb_trichy: "திருச்சி மாநகராட்சி"
+  mtc_149: "சென்னை மாநகர போக்குவரத்து" # pending O4
+  tnstc_bus: "தமிழ்நாடு அரசு போக்குவரத்து" # pending O4
+
+emergency_rules:
+  - code: P0_LPG_GAS_LEAK
+    priority: P0
+    guidance_id: guidance/P0_LPG_GAS_LEAK
+    keywords:
+      - கேஸ் கசிவு
+      - gas leak
+      - lpg leak
+      - cylinder leak
+      - சிலிண்டர் கசிவு
+      - gas smell
+      - கேஸ் வாசனை
+    emergency_number: "1906 / 101 / 112"
+    spoken_response: "அவசர கேஸ் கசிவு! உடனே 1906 அல்லது 101 அழைக்கவும், சுவிட்ச் போட வேண்டாம். பாதுகாப்பாக இருந்தால் உங்கள் புகாரை தொடரலாம்."
+  - code: P0_FIRE_EXPLOSION
+    priority: P0
+    guidance_id: guidance/P0_FIRE_EXPLOSION
+    keywords:
+      - தீ
+      - தீ விபத்து
+      - தீ பிடிச்சிருக்கு
+      - தீ பிடிச்சு
+      - தீப்பிடி
+      - தீ பிடி
+      - thee pidich
+      - வெடிப்பு
+      - fire
+      - on fire
+      - burning
+    emergency_number: "101 / 112"
+    spoken_response: "அவசர தீ விபத்து! உடனே 101 அல்லது 112 அழைத்து பாதுகாப்பாக செல்லவும். பாதுகாப்பாக இருந்தால் உங்கள் புகாரை தொடரலாம்."
+  - code: P0_MEDICAL_AMBULANCE
+    priority: P0
+    guidance_id: guidance/P0_MEDICAL_AMBULANCE
+    keywords:
+      - ஆம்புலன்ஸ்
+      - ambulance
+      - heart attack
+      - unconscious
+      - மயக்கம்
+      - நெஞ்சு வலி
+    emergency_number: "108 / 112"
+    spoken_response: "மருத்துவ அவசரம்! உடனே 108 அல்லது 112 அழைக்கவும். பாதுகாப்பாக இருந்தால் உங்கள் புகாரை தொடரலாம்."
+  - code: P0_ELECTRICAL_HAZARD
+    priority: P0
+    guidance_id: guidance/P0_ELECTRICAL_HAZARD
+    keywords:
+      - கரண்ட் கம்பி
+      - current wire
+      - ஷாக் அடிக்குது
+      - மின் கம்பி
+      - மின்கம்பி
+      - live wire
+      - wire spark
+      - transformer wire
+      - transformer spark
+      - current shock
+      - electrocuted
+      - current kambi
+      - kambi keela
+      - wire keezha
+      - shock adikkuthu
+      - shock adikuthu
+      - shock adikudhu
+      - sparking wire
+      - கம்பி அறுந்து # pending O4
+      - கம்பி விழுந்து # pending O4
+    pairs:
+      - [["current", "கரண்ட்", "மின்", "மின்சார"], ["கம்பி", "wire", "kambi", "வயர்"]] # pending O4
+    emergency_number: "1912 / 108 / 112"
+    spoken_response: "அவசரம்! மின் கம்பி ஆபத்து — உடனே 1912 அழைக்கவும், அருகில் செல்ல வேண்டாம். பாதுகாப்பாக இருந்தால் உங்கள் புகாரை தொடரலாம்."
+  - code: P0_FLOOD_RESCUE # pending O4
+    priority: P0
+    guidance_id: guidance/P0_FLOOD_RESCUE
+    keywords: []
+    pair_scope: utterance
+    pairs:
+      - [["வெளிய வர முடியல", "வெளியே வர முடியல", "மாட்டிக்கிட்டா", "மாட்டிக்கிட்டாங்க", "சிக்கிட்டா", "சிக்கிட்டாங்க", "stuck inside", "trapped"], ["தண்ணி", "தண்ணீர்", "வெள்ளம்", "மழை", "மழையா", "water", "flood", "rain", "வீட்டுக்குள்ள"]] # pending O4
+    emergency_number: "1070 / 1077 / 112"
+    spoken_response: "அவசரம்! வெள்ளம் அல்லது சிக்கியிருந்தால் உடனே 1070, 1077 அல்லது 112 அழைத்து பாதுகாப்பாக இருங்கள். பாதுகாப்பாக இருந்தால் உங்கள் புகாரை தொடரலாம்." # pending O4
+  - code: P1_CRIME_VIOLENCE
+    priority: P1
+    guidance_id: guidance/P1_CRIME_VIOLENCE
+    keywords:
+      - தாக்குதல்
+      - கொள்ளை
+      - assault
+      - robbery
+    emergency_number: "100 / 112"
+    spoken_response: "உடனடி பாதுகாப்பு ஆபத்து இருந்தால் 100 அல்லது 112 காவல் அவசர எண்ணை அழைக்கவும்."
+
+emergency_language:
+  safety_norm: # pending O4
+    கரண்ட்: current
+    வயர்: wire
+    கம்பி: kambi
+    ஷாக்: shock
+    லைட்: light
+    தண்ணி: water
+    தண்ணீர்: water
+    மடத்தண்ணி: mazhai thanni
+    மழைத்தண்ணி: mazhai thanni
+  negation_after:
+    - illa
+    - illai
+    - illae
+    - இல்ல
+    - இல்லை
+    - இல்லே
+    - kidayathu
+    - கிடையாது
+    - illanga
+    - இல்லங்க
+  negation_before:
+    - "no"
+    - not
+    - isn't
+    - wasn't
+    - never
+    - without
+    - illama
+    - இல்லாம
+  negation_skip:
+    - a
+    - an
+    - the
+    - any
+  past_markers:
+    - yesterday
+    - last week
+    - last month
+    - last night
+    - ago
+    - nethu
+    - nethiku
+    - நேத்து
+    - நேற்று
+    - pona vaaram
+    - போன வாரம்
+    - pona maasam
+    - போன மாசம்
+    - munnadi
+    - முன்னாடி
+  over_markers:
+    - put out
+    - out now
+    - over now
+    - no longer
+    - already fixed
+    - fixed now
+    - anaichitanga
+    - anaichaanga
+    - anainjiduchu
+    - அணைச்சாங்க
+    - அணைஞ்சிடுச்சு
+    - அணைந்தது
+    - அணைச்சிட்டாங்க
+    - ippo illa
+    - இப்போ இல்ல
+    - இப்ப இல்ல
+    - sari aayiduchu
+    - சரியாயிடுச்சு
+    - sari pannitanga
+    - சரி பண்ணிட்டாங்க
+    - mudinjiduchu
+    - முடிஞ்சிடுச்சு
+  still_markers:
+    - still
+    - innum
+    - இன்னும்
+    - ippavum
+    - இப்பவும்
+    - right now
+    - spreading
+    - out of control

@@ -1,0 +1,1370 @@
+# Portal form definitions from Gemini P10 (gemini-out/P10-PORTAL-FIELDS.md section A) + hub check (45 §2.2, §7.3, §8).
+# Routed portals with forms only; ulb_madurai, ulb_trichy, ccmc_grievance, tnrd_grievance_uat, and whatsapp_* stay in P10.
+# TNPDCL CCMS gate (P10 D): https://ccms.tangedco.org/tangedco-public/ requires mobile + 8-char CAPTCHA + 6-digit OTP login
+# before the server-rendered JSF form is accessible, so electricity stays a Minnagam call card.
+schema_version: 1
+fallback_portal: cm_helpline_1100
+retrieved_by: gemini-tasks P10 + hub check 2026-12-09
+retrieved_at: '2026-12-09'
+portals:
+  gcc_pgrs:
+    name: Greater Chennai Corporation Public Grievance Redressal System
+    url: https://gccservices.in/pgr/registercomplaints
+    access:
+      login: otp_optional
+      otp_condition: 5-digit OTP (/pgr/api/sendOTP & /pgr/api/verifyOTP) required only when shareMobile == 'yes'; selecting
+        'no' enables Step 1 Next without OTP
+      captcha: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS, 2026-12-09)
+    steps:
+    - '1. Complaining Person''s Details:'
+    - '2. Complaint Location Details:'
+    - 3. Complaint Type and Sub-Type
+    - '4. Complaint Details:'
+    fields:
+    - id: shareMobile
+      label_en: Do you want to share your mobile number?
+      label_ta: null
+      step: 1
+      required: true
+      required_when: null
+      type: enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - 'yes'
+      - 'no'
+      enum_source: null
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS validateStep(1), 2026-12-09)
+      note: Selecting 'no' skips OTP and /pgr/api/getdetails duplicate check.
+    - id: mobileNo
+      label_en: Mobile Number
+      label_ta: null
+      step: 1
+      required: conditional
+      required_when: shareMobile == 'yes'
+      type: tel
+      max_len: 10
+      min_len: 10
+      pattern: ^\d{10}$
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS, 2026-12-09)
+      note: JS also rejects leading 0 and all-identical digits (/^(\d)\1{9}$/).
+    - id: otp1..otp5
+      label_en: OTP
+      label_ta: null
+      step: 1
+      required: conditional
+      required_when: shareMobile == 'yes'
+      type: otp
+      max_len: 5
+      min_len: 5
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - 'https://gccservices.in/pgr/registercomplaints (page HTML & inline JS #nextStep1, 2026-12-09)'
+      note: 5 single-character inputs (otp1..otp5); verified via /pgr/api/verifyOTP.
+    - id: shareEmail
+      label_en: Do you want to share your email?
+      label_ta: null
+      step: 1
+      required: true
+      required_when: null
+      type: enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - 'yes'
+      - 'no'
+      enum_source: null
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS validateStep(1), 2026-12-09)
+      note: null
+    - id: email
+      label_en: Email
+      label_ta: null
+      step: 1
+      required: conditional
+      required_when: shareEmail == 'yes'
+      type: email
+      max_len: null
+      min_len: null
+      pattern: ^\S+@\S+\.\S+$
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS, 2026-12-09)
+      note: null
+    - id: name
+      label_en: 'Name:'
+      label_ta: null
+      step: 1
+      required: true
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS validateStep(1), 2026-12-09)
+      note: Submitted as ComplainantName; no maxlength or pattern enforced.
+    - id: gender
+      label_en: Gender
+      label_ta: பாலினம்
+      step: 1
+      required: true
+      required_when: null
+      type: enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - Male
+      - Female
+      - Transgender
+      enum_source: null
+      personal: true
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS validateStep(1), 2026-12-09)
+      note: Radio values are 'male', 'female', 'transgender'.
+    - id: pac-input
+      label_en: Location (search box)
+      label_ta: null
+      step: 2
+      required: false
+      required_when: null
+      type: text
+      max_len: null
+      min_len: 5
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS, 2026-12-09)
+      note: Google Places AutocompleteService only; does not parse raw 'lat,lng' coordinates.
+    - id: latitude_field
+      label_en: Latitude
+      label_ta: null
+      step: 2
+      required: conditional
+      required_when: Indirectly required via streetName (pin sets lat/lng and triggers fetchStreets)
+      type: geo
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML readonly attr & inline JS, 2026-12-09)
+      note: HTML readonly; filled only by map click or Places selection; submitted as latitude.
+    - id: longitude_field
+      label_en: Longtitude
+      label_ta: null
+      step: 2
+      required: conditional
+      required_when: Indirectly required via streetName (pin sets lat/lng and triggers fetchStreets)
+      type: geo
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML readonly attr & inline JS, 2026-12-09)
+      note: HTML readonly (label spelled 'Longtitude'); submitted as longtitude.
+    - id: streetName
+      label_en: 'Street:'
+      label_ta: null
+      step: 2
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://gisgcc.chennaicorporation.gov.in/server/rest/services/GCCDepts/EDPMobile2025/FeatureServer/0/query
+      personal: false
+      evidence:
+      - 'https://gccservices.in/pgr/registercomplaints (inline JS fetchStreets & #nextStep2, 2026-12-09)'
+      note: Map pin populates options within 25 m radius; citizen must select an option.
+    - id: streetId
+      label_en: Street Id
+      label_ta: null
+      step: 2
+      required: true
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML hidden readonly & inline JS, 2026-12-09)
+      note: Auto-filled with selectedStreet.road_id on streetName change; submitted as StreetId.
+    - id: landmark
+      label_en: Landmark
+      label_ta: null
+      step: 2
+      required: false
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML readonly attr & inline JS, 2026-12-09)
+      note: HTML readonly; auto-filled with selectedStreet.type on streetName change; not user-editable.
+    - id: specificComplaintType
+      label_en: 'Complaint Type:'
+      label_ta: null
+      step: 3
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - Air Quality
+      - Building Plan Permission
+      - Flood
+      - Garbage
+      - General
+      - MEGA STREETS - CONSTRUCTION PHASE
+      - MEGA STREETS - OPERATION PHASE
+      - MEGA STREETS - PLANNING PHASE
+      - Park and Playground
+      - Public Health
+      - Public Toilet
+      - Road and Footpath
+      - Storm Water Drains
+      - Street Light
+      - Tax and Licence
+      - Voter ID
+      - Water Stagnation
+      enum_source: https://gccservices.in/pgr/api/getComplaintCategories
+      personal: false
+      evidence:
+      - 'https://gccservices.in/pgr/registercomplaints (inline JS #nextStep3, 2026-12-09)'
+      - https://gccservices.in/pgr/api/getComplaintCategories (repo snapshot 13a-gcc-pgrs-categories-2026-12-06.json, 2026-12-06)
+      note: 17 complaint groups; submitted as ComplaintTitle.
+    - id: specificComplaintSubType
+      label_en: 'Complaint Sub-Type:'
+      label_ta: null
+      step: 3
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://gccservices.in/pgr/api/getComplaintCategories
+      personal: false
+      evidence:
+      - 'https://gccservices.in/pgr/registercomplaints (inline JS #nextStep3, 2026-12-09)'
+      note: 327 sub-types (>60); submitted as ComplaintType.
+    - id: specificComplaintDetails
+      label_en: 'Details of Complaint:'
+      label_ta: null
+      step: 3
+      required: false
+      required_when: null
+      type: textarea
+      max_len: 400
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - 'https://gccservices.in/pgr/registercomplaints (page HTML maxlength=400 & inline JS #nextStep3, 2026-12-09)'
+      note: 'Client-side #nextStep3 does not require it; submitted as ComplaintDetails.'
+    - id: specificComplaintImage
+      label_en: 'Upload Photo: Note: Upload Photo Less Than 1MB.'
+      label_ta: null
+      step: 3
+      required: false
+      required_when: null
+      type: file
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      file:
+        types:
+        - image/jpeg
+        - image/jpg
+        - image/png
+        max_mb: 1
+        max_count: 1
+      personal: false
+      evidence:
+      - https://gccservices.in/pgr/registercomplaints (page HTML & inline JS, 2026-12-09)
+      note: HTML accept='image/*', JS restricts to jpeg/jpg/png <= 1 MB; submitted as Comp_Image.
+    agent:
+      ask:
+      - - issue
+      - - landmark
+      - - street
+        - location_pin
+      optional:
+      - duration
+      fill:
+        pac-input: landmark
+        streetName: street
+        landmark: landmark
+        latitude_field: location_pin.lat3
+        longitude_field: location_pin.lon3
+        specificComplaintDetails: details
+      fill_hint:
+        streetName: place.route_en
+        pac-input: place.name_en
+      derive:
+        specificComplaintType: gcc_group
+        specificComplaintSubType: gcc_subtype
+      citizen:
+      - Name
+      - Gender
+      - 'Share mobile: No'
+      - Place the pin on the map, then pick the street
+      attach:
+        field: specificComplaintImage
+        types:
+        - image/jpeg
+        - image/jpg
+        - image/png
+        max_mb: 1
+        max_count: 1
+      unmapped:
+        shareMobile: citizen choice (choose 'no' to skip OTP)
+        shareEmail: citizen choice (choose 'no')
+        streetId: set by the portal from streetName
+  cmwssb_gms:
+    name: CMWSSB Grievance Management System
+    url: https://cms-cmwssb.tn.gov.in/#/portalcomplregistration
+    access:
+      login: otp_required
+      otp_condition: 6-digit OTP + image CAPTCHA required BEFORE the complaint form (cmplRegShowDiv) is shown
+      captcha: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (Angular component aPe, 2026-12-09)
+    steps: []
+    fields:
+    - id: complaintType
+      label_en: Complaint Type
+      label_ta: புகார் வகை
+      step: null
+      required: true
+      required_when: null
+      type: enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - Public Complaint
+      - Consumer Complaint
+      enum_source: null
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder & showHideSearchBtn, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: 'Tamil options: ''பொது புகார்'' / ''நுகர்வோர் புகார்''. Public hides ''Tax and Charges''.'
+    - id: tempCmcNo
+      label_en: CMC No
+      label_ta: சி.எம்.சி எண்
+      step: null
+      required: conditional
+      required_when: complaintType == 'Consumer Complaint'
+      type: text
+      max_len: 20
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe showHideSearchBtn & onSubmit, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Submitted as cmcNo; removed from payload when empty/Public Complaint.
+    - id: complMobNo
+      label_en: Mobile No
+      label_ta: கைப்பேசி எண்
+      step: null
+      required: true
+      required_when: null
+      type: tel
+      max_len: 10
+      min_len: 10
+      pattern: ^[6-9][0-9]{9}$
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder & findByMobileNo, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Verified via OTP before the main form opens.
+    - id: captcha
+      label_en: Captcha
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: captcha
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe loadCaptcha / OtpShowDiv, 2026-12-09)
+      note: Shown together with OTP input before unlocking cmplRegShowDiv.
+    - id: otp
+      label_en: Enter OTP sent to your mobile
+      label_ta: உங்கள் மொபைலுக்கு அனுப்பப்பட்ட OTP ஐ உள்ளிடவும்
+      step: null
+      required: true
+      required_when: null
+      type: otp
+      max_len: 6
+      min_len: 6
+      pattern: ^[0-9]{6}$
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe config.length=6 & OtpShowDiv, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Asked before the complaint form; 600s timer.
+    - id: complName
+      label_en: Name
+      label_ta: பெயர்
+      step: null
+      required: true
+      required_when: null
+      type: text
+      max_len: 49
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: complAltMobNo
+      label_en: Alternate Mobile No
+      label_ta: மாற்று கைப்பேசி எண்
+      step: null
+      required: false
+      required_when: null
+      type: tel
+      max_len: 10
+      min_len: 10
+      pattern: ^[0-9]*$
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: complEmail
+      label_en: Email
+      label_ta: மின்னஞ்சல்
+      step: null
+      required: false
+      required_when: null
+      type: email
+      max_len: 200
+      min_len: null
+      pattern: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: complDoorNo
+      label_en: Door No.
+      label_ta: கதவு எண்.
+      step: null
+      required: false
+      required_when: null
+      type: text
+      max_len: 200
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder & onSubmit, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Optional in formBuilder (only maxLength(200); removed if null on submit).
+    - id: complAreaName
+      label_en: Area
+      label_ta: பகுதி
+      step: null
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://cms-cmwssb.tn.gov.in/cms-api/
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: depoStationCode
+      label_en: Depot
+      label_ta: பணிமனை
+      step: null
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://cms-cmwssb.tn.gov.in/cms-api/
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: localityDtlsCode
+      label_en: Location
+      label_ta: இடம்
+      step: null
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://cms-cmwssb.tn.gov.in/cms-api/
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: streetDtlsCode
+      label_en: Street Name
+      label_ta: தெருவின் பெயர்
+      step: null
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://cms-cmwssb.tn.gov.in/cms-api/
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: complLocation
+      label_en: Complaint Location
+      label_ta: புகார் செய்யும் இடம்
+      step: null
+      required: true
+      required_when: null
+      type: geo
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder & findMe, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Populated via browser geolocation (findMe) or map picker.
+    - id: ccId
+      label_en: Complaint Category
+      label_ta: புகார் வகை
+      step: null
+      required: true
+      required_when: null
+      type: enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - Water
+      - Sewer
+      - Tax and Charges
+      - Mobile Water Supply (Lorry)
+      - Water Connection
+      - Project
+      - Others
+      - Sewer Connection
+      - New Water and Sewer Connection
+      enum_source: https://cms-cmwssb.tn.gov.in/cms-api/category/find
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/cms-api/category/find (GET JSON API, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Complaint Category ID (min 1); 'Tax and Charges' is excluded for Public Complaint.
+    - id: cscId
+      label_en: Complaint Sub Category
+      label_ta: புகார் துணை வகை
+      step: null
+      required: true
+      required_when: null
+      type: enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - Faulty Water Meter
+      - Hand Pump Repair
+      - Illegal Water Sucking
+      - No Water Supply
+      - Others
+      - Public Fountain Repair
+      - Rain Water Stagnation
+      - Water Leakage in Service Line / Main Line
+      - Water Pollution
+      - Water Short Supply
+      - Sewer Main Block
+      - Sewer Machine Hole Open (or) Broken
+      - Sewer - House Block
+      - Unauthorized Human Entry Into Machine Hole
+      - Address / Name Change
+      - Advance Tax Adjustment
+      - Already Paid but Demand not Adjusted
+      - Annual Value Charge
+      - Cancel Demand for Duplication / Connection
+      - Mobile No / Email ID Change
+      - Wrong Demand and Excess Demand
+      - Booking Issues
+      - Irregular Supply
+      - Leakage of Tank
+      - Short Filling of Tank
+      - Street Tank Supply Not Made
+      - Unauthorized Tank Supply
+      - New Water  Connection Not Yet Given
+      - New Water  Connection Renewal
+      - No Barricades
+      - Unclosed Roads
+      - No Warning Sign Boards
+      - Bribery
+      - Others
+      - Filling Point
+      - New Sewer Connection Not Yet Given
+      - New Sewer Connection Renewal
+      - New Water and Sewer Connection Not Yet Given
+      enum_source: https://cms-cmwssb.tn.gov.in/cms-api/subcategory/find
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/cms-api/subcategory/find (GET JSON API, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Complaint Sub Category ID (38 active items across 9 categories, filtered by ccId).
+    - id: probDurationDays
+      label_en: Problem Duration Day(s)
+      label_ta: பிரச்சனை நீடித்த (நாட்கள்)
+      step: null
+      required: true
+      required_when: null
+      type: number
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder Validators.min(1), 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: Numeric days, minimum 1.
+    - id: complRemarks
+      label_en: Details of Complaints
+      label_ta: புகார்களின் விவரங்கள்
+      step: null
+      required: true
+      required_when: null
+      type: textarea
+      max_len: 200
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe formBuilder, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: complFile
+      label_en: Attachment
+      label_ta: இணைப்பு
+      step: null
+      required: false
+      required_when: null
+      type: file
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      file:
+        types:
+        - .jpg
+        - .jpeg
+        - .bmp
+        - .png
+        - .wav
+        - .mp4
+        - .pdf
+        max_mb: 5
+        max_count: 1
+      personal: false
+      evidence:
+      - https://cms-cmwssb.tn.gov.in/main.61fefaca9db74b2a.js (aPe acceptedExtensions & size validator, 2026-12-09)
+      - https://cms-cmwssb.tn.gov.in/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    agent:
+      ask:
+      - - issue
+      - - area
+      - - street
+      - - duration
+      optional:
+      - landmark
+      fill:
+        complAreaName: area
+        streetDtlsCode: street
+        complLocation: location_pin
+        probDurationDays: duration_days
+        complRemarks: details
+      derive:
+        ccId: intent_map.ccId
+        cscId: intent_map.cscId
+      intent_map:
+        drinking_water_supply:
+          ccId: Water
+          cscId: No Water Supply
+        drainage_sewage_overflow:
+          ccId: Sewer
+          cscId: Sewer Main Block
+      citizen:
+      - OTP + CAPTCHA come first
+      - Name
+      - Choose Public Complaint
+      - Depot and Location picks (door no optional)
+      attach:
+        field: complFile
+        types:
+        - .jpg
+        - .jpeg
+        - .bmp
+        - .png
+        - .wav
+        - .mp4
+        - .pdf
+        max_mb: 5
+        max_count: 1
+      unmapped:
+        complaintType: citizen picks Public Complaint
+        captcha: human CAPTCHA before form unlocks
+        depoStationCode: citizen picks from CMWSSB cascade; no data
+        localityDtlsCode: citizen picks from CMWSSB cascade; no data
+  tnpdcl_minnagam:
+    name: TNPDCL Minnagam 24x7 Customer Care Centre (94987 94987)
+    url: https://www.tnpdcl.org/en/tnpdcl/consumer-info/consumer-guidance/forms/
+    access:
+      login: none
+      otp_condition: null
+      captcha: false
+      evidence:
+      - https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2024_25.pdf (Energy Dept Policy Note 2024-25, 2026-12-09)
+      - https://www.tnpdcl.org/en/tnpdcl/consumer-info/consumer-guidance/forms/ (official TNPDCL page, 2026-12-09)
+    steps: []
+    fields:
+    - id: mobile_or_sc_number
+      label_en: Mobile Number or Service Connection Number
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence: []
+      note: not re-checked; WhatsApp bot press reports say it asks for consumer mobile or electricity connection number.
+    - id: district
+      label_en: District
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence: []
+      note: not re-checked
+    - id: locality
+      label_en: Locality
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence: []
+      note: not re-checked
+    - id: problem_type
+      label_en: Problem Type
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2024_25.pdf
+      personal: false
+      evidence:
+      - https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2024_25.pdf (Energy Policy Note 2024-25 confirms
+        'handling 37 complaint types' but does not enumerate them, 2026-12-09)
+      note: Full 37-type enumeration is not published on tnpdcl.org, Citizen Charter, or Policy Notes 2024-25 / 2025-26.
+    - id: landmark
+      label_en: Landmark
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: text
+      max_len: 100
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - P7 call script; not a web form
+      note: Call-script field for Minnagam 94987 94987.
+    - id: details
+      label_en: Details
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: textarea
+      max_len: 400
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - P7 call script; not a web form
+      note: Call-script summary for Minnagam 94987 94987.
+    - id: photo
+      label_en: Photo
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: file
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      file:
+        types:
+        - image/*
+        max_mb: null
+        max_count: null
+      personal: false
+      evidence: []
+      note: not re-checked
+    agent:
+      ask:
+      - - issue
+      - - landmark
+      - - area
+      optional:
+      - duration
+      fill:
+        locality: area
+        landmark: landmark
+        details: details
+      derive:
+        district: district
+        problem_type: intent_map.problem_type
+      intent_map:
+        electricity_outage_voltage_meter_bill:
+          problem_type: Power failure / No supply
+        live_wire_fallen_pole:
+          problem_type: Snapped conductor / Live wire
+        fallen_dangerous_tree:
+          problem_type: Tree fallen on EB line
+      citizen:
+      - Mobile or SC no.
+      - 'On CCMS portal: CAPTCHA + OTP'
+      attach:
+        field: photo
+        types:
+        - image/*
+        max_mb: null
+        max_count: null
+      unmapped: {}
+  tnpdcl_ccms:
+    same_as: tnpdcl_minnagam
+  twad_punal:
+    name: PUNAL - Tamilnadu Integrated Drinking Water Grievance Redressal Centre
+    url: https://punal.tn.gov.in/grievance/
+    access:
+      login: otp_required
+      otp_condition: Portal login requires mobile + 6-digit OTP (or password account); public /new-grievance route verifies
+        6-digit OTP on /verify before whatsapp/create_grievance
+      captcha: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular lazy chunk 250.js & assets/i18n/ta.json, 2026-12-09)
+    steps: []
+    fields:
+    - id: public_contactno
+      label_en: Contact No
+      label_ta: தொடர்பு எண்ணை உள்ளிடவும்
+      step: null
+      required: true
+      required_when: null
+      type: tel
+      max_len: 10
+      min_len: 10
+      pattern: ^[0-9]{10}$
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      - https://punal.tn.gov.in/grievance/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: 10-digit mobile; OTP sent to this number.
+    - id: otp
+      label_en: Enter the OTP sent to your mobile
+      label_ta: உங்கள் கைபேசிக்கு அனுப்பப்பட்ட OTP-ஐ உள்ளிடவும்
+      step: null
+      required: true
+      required_when: null
+      type: otp
+      max_len: 6
+      min_len: 6
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js /verify component, 2026-12-09)
+      - https://punal.tn.gov.in/grievance/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: 6-digit OTP; 5-minute timer.
+    - id: public_name
+      label_en: Name
+      label_ta: பெயரை உள்ளிடவும்
+      step: null
+      required: true
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      - https://punal.tn.gov.in/grievance/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: public_emailid
+      label_en: Email Id
+      label_ta: மின்னஞ்சலை உள்ளிடவும்
+      step: null
+      required: false
+      required_when: null
+      type: email
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      - https://punal.tn.gov.in/grievance/assets/i18n/ta.json (i18n JSON, 2026-12-09)
+      note: null
+    - id: public_address
+      label_en: Address
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: textarea
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      note: Complainant address (4-row textarea); no lat/lon map pin field exists in the web form.
+    - id: district_id
+      label_en: District
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://api.punal.tn.gov.in/master/get_district_open
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      note: No required attribute on p-dropdown in 250.js consts, but drives cascading local-body lists.
+    - id: organisation_id
+      label_en: Beneficiary Type
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://api.punal.tn.gov.in/master/get_organisation_open
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      note: Selects local body type (cascades to Corporation/Zone/Ward, Municipality/Ward, Town Panchayat/Ward, Block/Village/Habitation,
+        or TWAD Division); API returned HTTP 500 on unauthenticated GET.
+    - id: local_body_cascade
+      label_en: Corporation / Zone / Municipality / Town Panchayat / Block / Village / Habitation / Ward / TWAD Division
+      label_ta: null
+      step: null
+      required: conditional
+      required_when: Shown conditionally based on organisation_id (corporation_id+zone_id+zone_ward_id, municipality_id+municipality_ward_id,
+        town_panchayat_id+town_panchayat_ward_id, block_id+village_id+habitation_id, or twad_division_id)
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://api.punal.tn.gov.in/master/
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js model fields & ngIf blocks, 2026-12-09)
+      note: 'Model keys: corporation_id, zone_id, zone_ward_id, municipality_id, municipality_ward_id, town_panchayat_id,
+        town_panchayat_ward_id, block_id, village_id, habitation_id, twad_division_id.'
+    - id: complaint_type_id
+      label_en: Grievance Category
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://api.punal.tn.gov.in/master/complaint_type_open
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js, 2026-12-09)
+      note: API returned HTTP 500 on unauthenticated GET (encrypted payload expected).
+    - id: complaint_subtype_id
+      label_en: Grievance Type
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: https://api.punal.tn.gov.in/master/complaint_sub_type_open
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      note: Auto-sets type_id to INDIVIDUAL COMPLAINT or PUBLIC COMPLAINT via assign_type.
+    - id: type_id
+      label_en: Grievance Type (Individual / Public)
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum:
+      - INDIVIDUAL COMPLAINT
+      - PUBLIC COMPLAINT
+      enum_source: https://api.punal.tn.gov.in/master/grievance_type_open
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js onchange_subtype & Ivy consts, 2026-12-09)
+      note: null
+    - id: address
+      label_en: Grievance Address
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: textarea
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      note: 5-row textarea; no maxlength attribute.
+    - id: description
+      label_en: Grievance Details
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: textarea
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts, 2026-12-09)
+      note: 5-row textarea; no maxlength attribute.
+    - id: image
+      label_en: Click here to upload files
+      label_ta: null
+      step: null
+      required: false
+      required_when: null
+      type: file
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      file:
+        types:
+        - .jpg
+        - .jpeg
+        - .png
+        - .mp4
+        - .pdf
+        max_mb: 5
+        max_count: 5
+      personal: false
+      evidence:
+      - https://punal.tn.gov.in/grievance/ (Angular chunk 250.js Ivy consts maxFileSize=5242880 & onFileSelect max 5, 2026-12-09)
+      note: Play Store listing (com.punal.citizen) declares 'Shares Location', but web form has no lat/lon pin.
+    agent:
+      ask:
+      - - issue
+      - - street
+        - landmark
+      optional:
+      - duration
+      fill:
+        address: address_line
+        description: details
+      derive:
+        district_id: district
+        organisation_id: local_body_kind
+        local_body_cascade: local_body_name
+      citizen:
+      - Mobile + OTP
+      - Name
+      - Your own address
+      - Choose PUBLIC COMPLAINT
+      attach:
+        field: image
+        types:
+        - .jpg
+        - .jpeg
+        - .png
+        - .mp4
+        - .pdf
+        max_mb: 5
+        max_count: 5
+      unmapped:
+        complaint_subtype_id: enum API gated (HTTP 500 unauthenticated, P10 D)
+        type_id: citizen picks PUBLIC COMPLAINT
+  cm_helpline_1100:
+    name: Mudhalvarin Mugavari (Tamil Nadu CM Helpline 1100)
+    url: https://cmhelpline.tnega.org/portal/en/signin
+    access:
+      login: account
+      otp_condition: Account sign-up and login with mobile number + OTP or email credentials required before 'File a Grievance'
+      captcha: unknown
+      evidence:
+      - https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs (FAQ page, 2026-12-09)
+      - https://cmhelpline.tnega.org/portal/en/signin (Zoho Desk sign-in page, 2026-12-09)
+    steps: []
+    fields:
+    - id: mobile_or_email_login
+      label_en: Mobile Number / Email ID
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: text
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - 'https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs (FAQ #3, 2026-12-09)'
+      note: 'Post-login form is behind Zoho Desk authentication (gated: account + OTP login).'
+    - id: otp
+      label_en: OTP
+      label_ta: null
+      step: null
+      required: true
+      required_when: null
+      type: otp
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: true
+      evidence:
+      - 'https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs (FAQ #3, 2026-12-09)'
+      note: null
+    - id: department
+      label_en: Department
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: dynamic_enum
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - 'https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs (FAQ #5 recommends selecting department,
+        2026-12-09)'
+      note: Sub-department, district, taluk, local body post-login field ids/limits not publicly documented.
+    - id: description
+      label_en: Description
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: textarea
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      personal: false
+      evidence:
+      - 'https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs (FAQ #3 & #4 Tamil/English supported,
+        2026-12-09)'
+      note: Character limit not stated in FAQ.
+    - id: attachments
+      label_en: Attachments
+      label_ta: null
+      step: null
+      required: unknown
+      required_when: null
+      type: file
+      max_len: null
+      min_len: null
+      pattern: null
+      enum: null
+      enum_source: null
+      file:
+        types:
+        - '*/*'
+        max_mb: 20
+        max_count: null
+      personal: false
+      evidence: []
+      note: not re-checked (FAQ HTML shell JS-rendered; post-login form gated)
+    agent:
+      ask:
+      - - issue
+      - - landmark
+      optional:
+      - duration
+      - street
+      fill:
+        description: details
+      derive: {}
+      citizen:
+      - Login + OTP
+      attach:
+        field: attachments
+        types:
+        - '*/*'
+        max_mb: 20
+        max_count: null
+      unmapped: {}

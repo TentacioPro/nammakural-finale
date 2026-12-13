@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "sample_rate": 22050,
+  "note": "Drop real recorded Tamil linear16 22050Hz PCM clips here and pin their sha256 hashes. Empty list falls back to live synthesis of fixed spoken_response.",
+  "clips": []
+}

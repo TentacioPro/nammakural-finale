@@ -1,0 +1,114 @@
+# Caller-facing data points for Pass 4 full draft (45-PASS-4-FULL-DRAFT-SPEC.md §2.1).
+# Code reads kinds and keys; Tamil labels come from locale.yaml card_text (pending O4).
+default_ask:
+  - [issue]
+  - [landmark]
+
+pin_place:
+  accuracy_buckets_m: [20, 50, 100]
+  max_gps_accuracy_m: 50
+  device_sources: [device, gps]
+  map_sources: [pin, drag]
+
+slots:
+  issue:        {kind: text,  verifier_key: issue,           label_ta_key: issue_label_ta,    label_en: Issue}
+  landmark:     {kind: text, pin_satisfies: true,  verifier_key: landmark_spoken, label_ta_key: landmark_label_ta, label_en: Landmark, max_len: 100}
+  street:       {kind: text, pin_satisfies: true,  verifier_key: street,          label_ta_key: street_label_ta,   label_en: Street, max_len: 100}
+  area:         {kind: text, pin_satisfies: true,  verifier_key: area,            label_ta_key: area_label_ta,     label_en: Area / locality, max_len: 60}
+  duration:     {kind: text,  verifier_key: duration,        label_ta_key: duration_label_ta, label_en: Since when}
+  duration_days: {kind: int,   derive_from: duration,         label_en: Days}
+  location_pin: {kind: geo, pin_satisfies: true,   offer: pin,                    label_ta_key: pin_label_ta,      label_en: Map pin}
+  attachments:  {kind: files, offer: attach,                 label_ta_key: attach_label_ta,   label_en: Photos / files}
+
+never_collect:
+  - name
+  - mobile
+  - otp
+  - email
+  - gender
+  - door_no
+  - home_address
+  - consumer_no
+  - sc_no
+  - cmc_no
+  - assessment_no
+  - aadhaar
+
+duration_rules:
+  standalone:
+    # CMWSSB probDurationDays minimum is 1 (P10), so "today" maps to 1.
+    today: 1
+    இன்னைக்கு: 1
+    இன்று: 1
+    yesterday: 1
+    நேத்து: 1
+    நேற்று: 1
+    nethu: 1
+  numbers:
+    a: 1
+    an: 1
+    one: 1
+    ஒரு: 1
+    ஒன்று: 1
+    ஒண்ணு: 1
+    oru: 1
+    two: 2
+    ரெண்டு: 2
+    இரண்டு: 2
+    rendu: 2
+    three: 3
+    மூணு: 3
+    மூன்று: 3
+    moonu: 3
+    four: 4
+    நாலு: 4
+    நான்கு: 4
+    naalu: 4
+    five: 5
+    அஞ்சு: 5
+    ஐந்து: 5
+    anju: 5
+    six: 6
+    ஆறு: 6
+    aaru: 6
+    seven: 7
+    ஏழு: 7
+    ezhu: 7
+    eight: 8
+    எட்டு: 8
+    ettu: 8
+    nine: 9
+    ஒன்பது: 9
+    ten: 10
+    பத்து: 10
+    pathu: 10
+  units:
+    day: 1
+    days: 1
+    naal: 1
+    naala: 1
+    நாள்: 1
+    நாளா: 1
+    நாட்கள்: 1
+    நாட்களாக: 1
+    week: 7
+    weeks: 7
+    vaaram: 7
+    vaarama: 7
+    வாரம்: 7
+    வாரமா: 7
+    வாரமாக: 7
+    வாரங்கள்: 7
+    month: 30
+    months: 30
+    maasam: 30
+    மாசம்: 30
+    மாசமா: 30
+    மாதம்: 30
+    மாதமா: 30
+
+
+# Card row kinds by portal field type (a type missing here is a test failure, not a default).
+field_kinds: {text: text, textarea: text, number: text, enum: pick, dynamic_enum: pick, geo: pin, tel: text, email: text}
+attach_kinds: [photo, pdf]
+map_url: "https://www.google.com/maps/search/?api=1&query={lat},{lon}"

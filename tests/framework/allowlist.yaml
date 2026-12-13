@@ -1,0 +1,229 @@
+# Drift-guardrail baseline & shrinking allow-list (26-DRIFT-GUARDRAILS.md §5 1A, D19).
+# Rule: this file may ONLY shrink (lower max_core_lines / max_long_lines_over_140, remove file:line entries).
+# Never add a new offender here — fix the code or move the value into data/.
+
+
+baseline_commit: aa4de24
+core_budget:
+  max_core_lines: 1573
+  max_long_lines_over_140: 73
+  max_primitives_long_lines_over_140: 12
+  stage_set:
+  - closed
+  - collecting
+  - confirming
+  - consent
+  - sealed
+shape_baseline:
+  draft_state_fields: 26
+  is_classifiers: 4
+  state_block_lines: 32
+directives:
+  core/state.py:204:
+  - 'last_turn: extraction_pending (do NOT re-ask a slot the caller just spok'
+  core/state.py:206:
+  - ' (do NOT ask for these again; move on)'
+  core/state.py:208:
+  - ready_for_readback=True (MUST call read_back() now — do NOT summarise in
+  core/state.py:212:
+  - draft_already_sealed=True (draft is already finalized; NEVER offer to dr
+route_ids: {}
+magic_numbers:
+  core/agent.py:115:
+  - 30
+  core/agent.py:118:
+  - 2
+  core/agent.py:131:
+  - 10.0
+  core/agent.py:136:
+  - 86400.0
+  core/agent.py:137:
+  - 30
+  core/agent.py:141:
+  - 1000.0
+  - 60
+  core/agent.py:158:
+  - 4.0
+  core/agent.py:165:
+  - 800
+  core/agent.py:166:
+  - 0.3
+  core/agent.py:167:
+  - 15.0
+  core/agent.py:170:
+  - 0.07
+  core/agent.py:172:
+  - 0.4
+  core/agent.py:40:
+  - 1.05
+  core/agent.py:69:
+  - 24
+  core/metrics.py:104:
+  - 86400.0
+  core/metrics.py:154:
+  - 3
+  core/metrics.py:16:
+  - 2
+  core/metrics.py:175:
+  - 3
+  core/metrics.py:216:
+  - 2
+  core/metrics.py:236:
+  - 3
+  core/metrics.py:243:
+  - 4
+  core/metrics.py:286:
+  - 3
+  core/metrics.py:290:
+  - 4
+  core/metrics.py:291:
+  - 4
+  core/metrics.py:292:
+  - 2
+  core/metrics.py:310:
+  - 4
+  core/metrics.py:32:
+  - 1000.0
+  core/metrics.py:328:
+  - 3
+  core/metrics.py:33:
+  - 60.0
+  core/metrics.py:332:
+  - 3
+  core/metrics.py:333:
+  - 3
+  core/metrics.py:336:
+  - 2
+  core/metrics.py:34:
+  - 1000.0
+  core/metrics.py:342:
+  - 3
+  core/metrics.py:35:
+  - 6
+  core/metrics.py:354:
+  - 2
+  core/metrics.py:357:
+  - 2
+  core/metrics.py:41:
+  - 0.06
+  core/metrics.py:57:
+  - 2
+  core/metrics.py:61:
+  - 2
+  core/metrics.py:73:
+  - 3
+  core/metrics.py:80:
+  - 3
+  core/state.py:190:
+  - 2
+  core/state.py:215:
+  - -3
+  core/state.py:230:
+  - 2
+  core/state.py:30:
+  - 3
+  core/state.py:47:
+  - 3
+  core/state.py:93:
+  - 4
+  core/state.py:99:
+  - 2
+  core/talker.py:108:
+  - 90.0
+  core/talker.py:110:
+  - 360.0
+  core/talker.py:141:
+  - 2
+  core/talker.py:172:
+  - 8.0
+  core/talker.py:264:
+  - 8.0
+  core/talker.py:34:
+  - 2
+  core/talker.py:343:
+  - -6
+  core/talker.py:36:
+  - 200.0
+  - 20
+  - 160
+  - 22050
+  core/talker.py:363:
+  - 3
+  core/talker.py:369:
+  - 0.5
+  core/talker.py:37:
+  - 2
+  - 0.02
+  core/talker.py:373:
+  - 2
+  core/talker.py:383:
+  - 4
+  core/talker.py:385:
+  - 1.5
+  core/talker.py:390:
+  - 3
+  core/talker.py:40:
+  - 2
+  core/talker.py:402:
+  - 2
+  core/talker.py:43:
+  - 20
+  core/talker.py:435:
+  - 2
+  core/talker.py:481:
+  - 120
+  core/talker.py:505:
+  - 1000.0
+  core/talker.py:51:
+  - 22050
+  - 20
+  core/talker.py:510:
+  - 2
+  - 0.02
+  core/talker.py:511:
+  - 2
+  core/talker.py:514:
+  - 200.0
+  core/talker.py:516:
+  - 160.0
+  - 1000.0
+  - 2
+  core/talker.py:518:
+  - 2
+  core/talker.py:52:
+  - 2
+  - 1000.0
+  core/talker.py:520:
+  - 2
+  core/talker.py:539:
+  - 0.6
+  - 2.0
+  core/talker.py:54:
+  - 2
+  core/talker.py:55:
+  - 2
+  core/talker.py:60:
+  - 12
+  core/talker.py:62:
+  - 24
+  core/talker.py:64:
+  - 48
+  - 20
+  - 32
+  - 56
+  core/talker.py:72:
+  - 22050
+  core/talker.py:94:
+  - 2
+  core/verifier.py:106:
+  - 1000.0
+  core/verifier.py:26:
+  - 4.0
+  core/verifier.py:46:
+  - 2.0
+  core/verifier.py:56:
+  - 5.0
+  core/verifier.py:73:
+  - 220
+  core/verifier.py:84:
+  - 120

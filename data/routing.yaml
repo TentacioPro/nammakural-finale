@@ -1,0 +1,21 @@
+# Routing rules (B4). Code reads these; it holds no portal, intent or geo id.
+default_portal: cm_helpline_1100
+area_type_by_lgd: {"252294": gcc}
+area_type_when_body_unknown: corporation
+portal_scope:
+  gcc_pgrs: ["252294"]
+  cmwssb_gms: ["252294"]
+  ccmc_grievance: ["252653"]
+  ccmc_whatsapp: ["252653"]
+  ulb_madurai: ["252889"]
+  ulb_trichy: ["252749"]
+  mtc_149: ["252294", "252319", "252276", "252264", "252273", "252278", "252295", "252298", "252299", "252330", "252333", "252262"]
+department_by_portal:
+  mtc_149: "MTC"
+department_when_unknown: "{district} District Administration"
+name_match_kinds: [corporation, municipality, town_panchayat]
+max_choices: 3
+subtype_portal: gcc_pgrs
+hazard_default_intent:
+  P0_ELECTRICAL_HAZARD: live_wire_fallen_pole
+  P0_FLOOD_RESCUE: water_logging_flood

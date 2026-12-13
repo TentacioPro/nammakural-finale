@@ -1,0 +1,80 @@
+# Replay library of real calls (IDs and tags only; D26 item 2, D18).
+# No caller text, transcript, or audio path is stored here.
+calls:
+  - session: nk-2981ac795c
+    folder: 2026-12-06_0723_manual-1
+    outcome: dropped
+    close_path: away
+    tags: [F9]
+
+  - session: nk-fc447ee0d0
+    folder: 2026-12-06_0723_manual-1
+    outcome: sealed
+    close_path: sealed
+    tags: [F5, F8, D6, 2f-fix-8]
+
+  - session: nk-3fc590ef08
+    folder: 2026-12-06_0723_manual-1
+    outcome: sealed
+    close_path: sealed
+    tags: [F1, F12]
+
+  - session: nk-632fdfde91
+    folder: 2026-12-07_0954
+    outcome: sealed
+    close_path: sealed
+    tags: [F7, D6]
+
+  - session: nk-13e8c580cf
+    folder: 2026-12-07_0954
+    outcome: declined
+    close_path: consent_backstop
+    tags: [F9]
+
+  - session: nk-fe8db52557
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: incomplete
+    close_path: caller_left
+    tags: [B16, F5, F8, F10, 2f-fix-1, 2f-fix-3, 2f-fix-4, 2f-fix-6, 2f-fix-7]
+
+  - session: nk-eceb88ebb5
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: sealed
+    close_path: sealed
+    tags: [F3, F8, F9, 2f-fix-2, 2f-fix-3, 2f-fix-4, 2f-fix-6]
+
+  - session: nk-0713b13a8d
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: incomplete
+    close_path: away
+    tags: [F1, F5, F8, F9, 2f-fix-5, 2f-fix-7]
+
+  - session: nk-f55c233d71
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: sealed
+    close_path: sealed
+    tags: [F1, F3, F8, F9, F10, 2f-fix-2, 2f-fix-3, 2f-fix-4, 2f-fix-6]
+
+  - session: nk-b3902c8760
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: sealed
+    close_path: sealed
+    tags: [B16, B18, F1, F3, F8, F9, F10, 2f-fix-1, 2f-fix-2, 2f-fix-3, 2f-fix-6, 2f-fix-7]
+
+  - session: nk-800ac085a3
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: sealed
+    close_path: sealed
+    tags: [B16, B18, F1, F3, F8, F9, F10, 2f-fix-1, 2f-fix-2, 2f-fix-3, 2f-fix-4]
+
+  - session: nk-bd4647fcbf
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: sealed
+    close_path: sealed
+    tags: [B16, B18, D6, F1, F3, F8, F9, F10, 2f-fix-1, 2f-fix-2, 2f-fix-3, 2f-fix-6, 2f-fix-7, 2f-fix-8]
+
+  - session: nk-4883475dff
+    folder: 2026-12-08_1243_tue-am-pass2e
+    outcome: declined
+    close_path: declined_word
+    tags: [smoke-decline]

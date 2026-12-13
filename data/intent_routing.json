@@ -1,0 +1,4547 @@
+{
+ "schema_version": 1,
+ "reviewed_on": "2026-11-29",
+ "note": "Draft. Channel strings 'id:Category>Subcategory' use verbatim GCC ERP / CCMC labels. required: true=marked mandatory, false=marked optional, null=unverified. verify_portal fields are never handled by the agent (I1).",
+ "off_scope": {
+  "note": "r2 X7: non-civic requests (not drafted, never sealed). Matched only when no civic intent keyword is in the same text. The caller hears fixed_lines.off_scope once per call.",
+  "keywords": ["pan card", "pan கார்டு", "பான் கார்டு", "passport", "பாஸ்போர்ட்", "voter id", "வாக்காளர் அட்டை", "driving licence", "driving license", "licence renewal", "bank account", "bank loan", "credit card", "debit card", "income tax", "itr", "gas booking", "gas cylinder", "sim card", "mobile recharge", "insurance claim", "pension scheme", "job venum", "வேலை வேணும்", "aadhaar update", "aadhaar address", "ஆதார் அப்டேட்"]
+ },
+ "intents": [
+  {
+   "intent": "streetlight_out",
+   "keywords": [
+    "streetlight",
+    "street light",
+    "light eriyala",
+    "vilakku",
+    "தெருவிளக்கு",
+    "விளக்கு எரியல",
+    "dark spot"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Electrical Dept",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Street Light>Non burning of Street lights",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_1913",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_whatsapp",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 10,
+     "gcc_subtype_ids": [
+      146,
+      447,
+      200,
+      148
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Engineering/Electrical",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Street Light Related",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "ccmc_whatsapp",
+       "category": null,
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipal Engineer",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat Executive Officer",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat / BDO",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "district_gdp",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "issue_detail",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "What is the problem and since when (days)?",
+     "identifier": false
+    },
+    {
+     "slot": "pole_count_or_id",
+     "required_for": [],
+     "question_intent": "How many lights are out? Pole number if visible (optional)",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Non-burning of street lights",
+   "request_en": "Please inspect and restore the street light."
+  },
+  {
+   "intent": "live_wire_fallen_pole",
+   "keywords": [
+    "live wire",
+    "wire keezha",
+    "current wire",
+    "spark",
+    "shock",
+    "pole vizhundhuchu",
+    "transformer",
+    "மின் கம்பி",
+    "மின்கம்பம்",
+    "தீப்பொறி"
+   ],
+   "p0": true,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "TNPDCL (distribution); +GCC Electrical if streetlight pole in Chennai",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_112_if_injury",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Street Light>Electric shock due to street light|Damage to the Electric pole",
+       "note": "gcc only",
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Flood>EB wire cut/Spark seen",
+       "note": "gcc, monsoon",
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 10,
+     "gcc_subtype_ids": [
+      147,
+      148,
+      449
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "TNPDCL (distribution); +GCC Electrical if streetlight pole in Chennai",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_112_if_injury",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Street Light>Electric shock due to street light|Damage to the Electric pole",
+       "note": "gcc only",
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Flood>EB wire cut/Spark seen",
+       "note": "gcc, monsoon",
+       "scope": "Greater Chennai Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "TNPDCL (distribution); +GCC Electrical if streetlight pole in Chennai",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_112_if_injury",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Street Light>Electric shock due to street light|Damage to the Electric pole",
+       "note": "gcc only",
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Flood>EB wire cut/Spark seen",
+       "note": "gcc, monsoon",
+       "scope": "Greater Chennai Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "TNPDCL (distribution); +GCC Electrical if streetlight pole in Chennai",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_112_if_injury",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Street Light>Electric shock due to street light|Damage to the Electric pole",
+       "note": "gcc only",
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Flood>EB wire cut/Spark seen",
+       "note": "gcc, monsoon",
+       "scope": "Greater Chennai Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "TNPDCL (distribution); +GCC Electrical if streetlight pole in Chennai",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_112_if_injury",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Street Light>Electric shock due to street light|Damage to the Electric pole",
+       "note": "gcc only",
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Flood>EB wire cut/Spark seen",
+       "note": "gcc, monsoon",
+       "scope": "Greater Chennai Corporation"
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "hazard_state",
+     "required_for": [
+      "tnpdcl_minnagam"
+     ],
+     "question_intent": "Is the wire on the ground / sparking? Is anyone hurt? (hurt -> 112 first)",
+     "identifier": false
+    },
+    {
+     "slot": "nearest_service_connection_number",
+     "required_for": [],
+     "question_intent": "Only if Minnagam asks: a nearby service connection number",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Fallen electric pole / live wire hazard",
+   "request_en": "Please isolate power immediately and secure the line."
+  },
+  {
+   "intent": "electricity_outage_voltage_meter_bill",
+   "keywords": [
+    "current illa",
+    "power cut",
+    "EB",
+    "low voltage",
+    "meter",
+    "bill adhigam",
+    "கரண்ட் இல்ல",
+    "மின்சாரம்",
+    "மீட்டர்"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "TNPDCL",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_ccms",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_cgrf",
+       "category": null,
+       "note": "escalation",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "TNPDCL",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_ccms",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_cgrf",
+       "category": null,
+       "note": "escalation",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "TNPDCL",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_ccms",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_cgrf",
+       "category": null,
+       "note": "escalation",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "TNPDCL",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_ccms",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_cgrf",
+       "category": null,
+       "note": "escalation",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "TNPDCL",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_ccms",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpdcl_cgrf",
+       "category": null,
+       "note": "escalation",
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "issue_detail",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "What is the problem and since when (days)?",
+     "identifier": false
+    },
+    {
+     "slot": "service_connection_number",
+     "required_for": [
+      "tnpdcl_minnagam",
+      "tnpdcl_ccms"
+     ],
+     "question_intent": "Service connection number from your EB bill (PII, case-only) or registered mobile",
+     "identifier": true
+    },
+    {
+     "slot": "scope",
+     "required_for": [],
+     "question_intent": "Only your house or the whole street?",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Power failure / electricity supply issue",
+   "request_en": "Please inspect the feeder/line and restore supply."
+  },
+  {
+   "intent": "garbage_not_collected",
+   "keywords": [
+    "kuppai",
+    "garbage",
+    "bin",
+    "kuppai thotti",
+    "edukkala",
+    "overflow",
+    "குப்பை",
+    "குப்பைத் தொட்டி"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Solid Waste Management",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Garbage>Removal of Garbage|Overflowing of Garbage Bin|Absenteeism of Door to door garbage Collector",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_1913",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_whatsapp",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 17,
+     "gcc_subtype_ids": [
+      97,
+      98,
+      101,
+      99
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Health/SWM",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Garbage|Solid Waste Management",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "ccmc_whatsapp",
+       "category": null,
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Sanitary Inspector",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "garbage_kind",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance"
+     ],
+     "question_intent": "Door-to-door pickup missed, or public bin overflowing?",
+     "identifier": false
+    },
+    {
+     "slot": "days_missed",
+     "required_for": [],
+     "question_intent": "For how many days?",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Garbage not collected / overflowing bin",
+   "request_en": "Please arrange regular garbage clearance here."
+  },
+  {
+   "intent": "drainage_sewage_overflow",
+   "keywords": [
+    "saakkadai",
+    "sakadai",
+    "sewage",
+    "drainage",
+    "manhole",
+    "UGD",
+    "pongudhu",
+    "சாக்கடை",
+    "கழிவுநீர்"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "CMWSSB (sewer) / GCC Storm Water Drain (rain drains)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cmwssb_gms",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "cmwssb_1916",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "cmwssb_whatsapp",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Water Stagnation>Repairs to Storm Water Drain|Obstruction of Water Flow",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Public Health>Illegal Draining of Sewage to SWD / Open Site",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 20,
+     "gcc_subtype_ids": [
+      142,
+      139,
+      127
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Engineering (UGD)",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "UGD connection and Maintenance|Drain",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipal Engineer / Sanitary Inspector",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "drain_kind",
+     "required_for": [
+      "gcc"
+     ],
+     "question_intent": "Is it sewage (toilet waste) or rainwater drain? (decides CMWSSB vs GCC)",
+     "identifier": false
+    },
+    {
+     "slot": "entering_homes",
+     "required_for": [],
+     "question_intent": "Is it entering homes?",
+     "identifier": false
+    },
+    {
+     "slot": "issue_detail",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "What is the problem and since when (days)?",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Drainage / sewage overflow",
+   "request_en": "Please clear the blockage and stop the overflow."
+  },
+  {
+   "intent": "drinking_water_supply",
+   "keywords": [
+    "kudineer",
+    "thanni varala",
+    "water illa",
+    "pressure kammi",
+    "kalangal",
+    "smell",
+    "pipe leak",
+    "குடிநீர்",
+    "தண்ணி"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "CMWSSB",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cmwssb_gms",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "cmwssb_1916",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "cmwssb_whatsapp",
+       "category": null,
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Water / TWAD via PUNAL",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Drinking water supply|Drinking water contamination|Water Supply Leakage Repairs",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "twad_punal",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipality / TWAD via PUNAL",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "twad_punal",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat / TWAD via PUNAL",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "twad_punal",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat / TWAD CWSS via PUNAL",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "twad_punal",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "water_problem",
+     "required_for": [
+      "cmwssb_gms",
+      "twad_punal",
+      "ccmc_grievance"
+     ],
+     "question_intent": "No water, low pressure, or dirty/smelly water?",
+     "identifier": false
+    },
+    {
+     "slot": "since_days",
+     "required_for": [
+      "cmwssb_gms"
+     ],
+     "question_intent": "Since how many days?",
+     "identifier": false
+    },
+    {
+     "slot": "consumer_no",
+     "required_for": [],
+     "question_intent": "CMWSSB consumer/CMC number only for consumer complaints (PII)",
+     "identifier": true
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Drinking water supply disruption / leakage",
+   "request_en": "Please inspect the pipeline and restore water supply."
+  },
+  {
+   "intent": "road_damage_pothole",
+   "keywords": [
+    "pothole",
+    "kuzhi",
+    "road damage",
+    "road odanjiruku",
+    "patch",
+    "குழி",
+    "சாலை"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Roads (interior/bus route)",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": "local",
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Road and Footpath>Pot hole fill up / Repairs to the damaged surface",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 18,
+     "gcc_subtype_ids": [
+      112,
+      115
+     ]
+    },
+    {
+     "area_type": "gcc",
+     "department": "TN Highways (SH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "state_highway",
+     "channels": [
+      {
+       "contract_id": "namma_saalai",
+       "category": null,
+       "note": "SH only",
+       "scope": null
+      }
+     ],
+     "gcc_group_id": 18,
+     "gcc_subtype_ids": [
+      112,
+      115
+     ]
+    },
+    {
+     "area_type": "gcc",
+     "department": "NHAI (NH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "national_highway",
+     "channels": [
+      {
+       "contract_id": "nhai_1033",
+       "category": null,
+       "note": "NH",
+       "scope": null
+      }
+     ],
+     "gcc_group_id": 18,
+     "gcc_subtype_ids": [
+      112,
+      115
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Engineering",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": "local",
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Maintenance/Repairs Of Roads",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "TN Highways (SH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "state_highway",
+     "channels": [
+      {
+       "contract_id": "namma_saalai",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "NHAI (NH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "national_highway",
+     "channels": [
+      {
+       "contract_id": "nhai_1033",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipal Engineer",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": "local",
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "TN Highways (SH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "state_highway",
+     "channels": [
+      {
+       "contract_id": "namma_saalai",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "NHAI (NH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "national_highway",
+     "channels": [
+      {
+       "contract_id": "nhai_1033",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": "local",
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "TN Highways (SH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "state_highway",
+     "channels": [
+      {
+       "contract_id": "namma_saalai",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "NHAI (NH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "national_highway",
+     "channels": [
+      {
+       "contract_id": "nhai_1033",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Panchayat/BDO",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": "local",
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "TN Highways (SH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "state_highway",
+     "channels": [
+      {
+       "contract_id": "namma_saalai",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "NHAI (NH)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": "national_highway",
+     "channels": [
+      {
+       "contract_id": "nhai_1033",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "road_class",
+     "required_for": [
+      "namma_saalai",
+      "nhai_1033"
+     ],
+     "question_intent": "Which road - main highway or street? (GIS road class decides owner)",
+     "identifier": false
+    },
+    {
+     "slot": "hazard",
+     "required_for": [],
+     "question_intent": "How big / is it causing accidents?",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Road damage / pothole hazard",
+   "request_en": "Please inspect and repair the damaged road surface."
+  },
+  {
+   "intent": "stray_animals",
+   "keywords": [
+    "naai",
+    "naaya",
+    "stray dog",
+    "maadu",
+    "cattle",
+    "panni",
+    "kadichiduchu",
+    "நாய்",
+    "மாடு"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Public Health / Veterinary",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Public Health>Street Dogs|Stray Cattle|Stray Pigs|Death of Stray Animals",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 19,
+     "gcc_subtype_ids": [
+      119,
+      120,
+      121,
+      122
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Health",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Stray Dog Nuisance|Animal nuisance",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipality",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "animal",
+     "required_for": [
+      "gcc_pgrs"
+     ],
+     "question_intent": "Dogs, cattle or pigs?",
+     "identifier": false
+    },
+    {
+     "slot": "bite_incident",
+     "required_for": [],
+     "question_intent": "Has anyone been bitten? (yes -> health urgency)",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Stray dog / animal menace",
+   "request_en": "Please inspect and take action under the Corporation stray-dog / ABC programme."
+  },
+  {
+   "intent": "mosquito_public_health",
+   "keywords": [
+    "kosu",
+    "mosquito",
+    "dengue",
+    "fever",
+    "malaria",
+    "கொசு",
+    "டெங்கு"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Public Health",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Public Health>Mosquito Menace|Public Health / Dengue / Malaria / Gastro Enteritis",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 19,
+     "gcc_subtype_ids": [
+      118,
+      123
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Health",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Mosquito minace|Health Department - Others",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Sanitary Inspector",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Health Dept / PHC",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "kind",
+     "required_for": [
+      "gcc_pgrs"
+     ],
+     "question_intent": "Mosquito nuisance, or fever/dengue cases?",
+     "identifier": false
+    },
+    {
+     "slot": "stagnant_water_nearby",
+     "required_for": [],
+     "question_intent": "Is there stagnant water nearby?",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Mosquito menace / public health nuisance",
+   "request_en": "Please carry out fogging and vector-control measures."
+  },
+  {
+   "intent": "ration_shop_pds",
+   "keywords": [
+    "ration",
+    "arisi",
+    "rice",
+    "sugar",
+    "fingerprint",
+    "kadai moodi",
+    "tnpds",
+    "ரேஷன்",
+    "நியாய விலைக் கடை"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "Civil Supplies & Consumer Protection (TNPDS) / District Supply Officer",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpds",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpds_1967",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Civil Supplies & Consumer Protection (TNPDS) / District Supply Officer",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpds",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpds_1967",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Civil Supplies & Consumer Protection (TNPDS) / District Supply Officer",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpds",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpds_1967",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Civil Supplies & Consumer Protection (TNPDS) / District Supply Officer",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpds",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpds_1967",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Civil Supplies & Consumer Protection (TNPDS) / District Supply Officer",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpds",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpds_1967",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "shop_identity",
+     "required_for": [
+      "tnpds"
+     ],
+     "question_intent": "Which ration shop? Shop number or village/area name",
+     "identifier": true
+    },
+    {
+     "slot": "pds_issue",
+     "required_for": [
+      "tnpds"
+     ],
+     "question_intent": "Items not given, short weight, shop closed, or fingerprint problem?",
+     "identifier": false
+    },
+    {
+     "slot": "card_number",
+     "required_for": [],
+     "question_intent": "Ration card number ONLY if the issue is about your card (PII)",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Ration shop (PDS) supply / weighing issue",
+   "request_en": "Please inspect the fair price shop and ensure proper distribution."
+  },
+  {
+   "intent": "encroachment",
+   "keywords": [
+    "encroachment",
+    "aakramippu",
+    "footpath kadai",
+    "occupy",
+    "ஆக்கிரமிப்பு"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC (public property/footpath) | NHAI (NH)",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "General>Encroachment on the Public Property",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Road and Footpath>Removal of Shops in the Footpath",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "nhai_1033",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ],
+     "gcc_group_id": 16,
+     "gcc_subtype_ids": [
+      181,
+      117
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Town Planning",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Encroachment",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipality",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Revenue (Tahsildar) / BDO",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "district_gdp",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "encroached_on",
+     "required_for": [],
+     "question_intent": "Footpath, road, or water body/government land? (decides owner)",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Encroachment on public road / footpath",
+   "request_en": "Please inspect and clear the encroachment."
+  },
+  {
+   "intent": "fallen_dangerous_tree",
+   "keywords": [
+    "maram vizhundhuchu",
+    "tree fallen",
+    "branch",
+    "maram",
+    "மரம்"
+   ],
+   "p0": false,
+   "p0_if": "tree on wires or blocking a road",
+   "p0_if_rules": [
+    {
+     "rule_code": "P0_ELECTRICAL_HAZARD",
+     "tokens": [
+      "கம்பி",
+      "வயர்",
+      "wire",
+      "kambi",
+      "current",
+      "கரண்ட்",
+      "மின்",
+      "மின்சார"
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Parks",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Park and Playground>Removal of Fallen Trees|Tree Pruning|Obstruction of Trees",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": "if on wires",
+       "scope": null
+      }
+     ],
+     "gcc_group_id": 11,
+     "gcc_subtype_ids": [
+      152,
+      454,
+      158
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Parks/Engineering",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Park Maintenance|Engineering Works - Others",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "tnpdcl_minnagam",
+       "category": null,
+       "note": "if on wires",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipality",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_1077",
+       "category": null,
+       "note": "storm",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_1077",
+       "category": null,
+       "note": "storm",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "emergency_1077",
+       "category": null,
+       "note": "storm",
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "blocking",
+     "required_for": [],
+     "question_intent": "Is it blocking the road? Is it on electric wires? (wires -> P0 live_wire)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Fallen or dangerous tree obstructing road",
+   "request_en": "Please inspect and clear the fallen tree safely."
+  },
+  {
+   "intent": "illegal_construction",
+   "keywords": [
+    "illegal construction",
+    "permission illama",
+    "building violation",
+    "அனுமதியற்ற கட்டடம்"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Building / CMDA",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Building Plan Permission>Unauthorized / Illegal Construction|Violation of DCR/Building By laws",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 13,
+     "gcc_subtype_ids": [
+      165,
+      164
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation Town Planning",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Unauthorised Construction",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Town Planning Officer",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat / DTCP",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat / DTCP",
+     "owner": "local_body",
+     "confirmed": false,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "site_identity",
+     "required_for": [],
+     "question_intent": "Which building - door number or landmark? (do not name private persons)",
+     "identifier": true
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Unauthorized / illegal construction",
+   "request_en": "Please inspect the site and verify building permissions."
+  },
+  {
+   "intent": "bus_service",
+   "keywords": [
+    "bus",
+    "MTC",
+    "TNSTC",
+    "bus nikkala",
+    "stop skip",
+    "conductor",
+    "driver",
+    "பேருந்து"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "MTC",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "mtc_149",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "mtc_whatsapp",
+       "category": null,
+       "note": "press-sourced",
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "TNSTC (regional)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "mtc_149",
+       "category": null,
+       "note": "MTC service area (CMA)",
+       "scope": null
+      },
+      {
+       "contract_id": "mtc_whatsapp",
+       "category": null,
+       "note": "press-sourced",
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_bus",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "TNSTC (regional)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "mtc_149",
+       "category": null,
+       "note": "MTC service area (CMA)",
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_bus",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "TNSTC (regional)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "mtc_149",
+       "category": null,
+       "note": "MTC service area (CMA)",
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_bus",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "TNSTC (regional)",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "mtc_149",
+       "category": null,
+       "note": "MTC service area (CMA)",
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_bus",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnstc_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "operator",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "City MTC bus or TNSTC town/mofussil bus?",
+     "identifier": false
+    },
+    {
+     "slot": "bus_or_route_no",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Bus number or route number?",
+     "identifier": true
+    },
+    {
+     "slot": "when_where",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "When and at which stop?",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Bus skipping stop / service irregularity",
+   "request_en": "Please instruct depot staff to halt buses at this stop."
+  },
+  {
+   "intent": "pollution_burning",
+   "keywords": [
+    "pugai",
+    "smoke",
+    "kuppai erikkiranga",
+    "burning",
+    "factory",
+    "noise",
+    "satham",
+    "pollution",
+    "புகை",
+    "மாசு"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "TNPCB / GCC SWM",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpcb_olgprs",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpcb_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Garbage>Burning of Garbage",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Air Quality>Air Quality",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 17,
+     "gcc_subtype_ids": [
+      108,
+      229
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "TNPCB / local body",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpcb_olgprs",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpcb_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "TNPCB / local body",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpcb_olgprs",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpcb_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "TNPCB / local body",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpcb_olgprs",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpcb_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "TNPCB / local body",
+     "owner": "agency",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "tnpcb_olgprs",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "tnpcb_email",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "pollution_type",
+     "required_for": [
+      "tnpcb_olgprs"
+     ],
+     "question_intent": "Smoke, garbage burning, factory effluent, or noise? (maps to TNPCB type)",
+     "identifier": false
+    },
+    {
+     "slot": "source",
+     "required_for": [],
+     "question_intent": "What is the source?",
+     "identifier": false
+    },
+    {
+     "slot": "taluk_village",
+     "required_for": [
+      "tnpcb_olgprs"
+     ],
+     "question_intent": "Taluk/village (derive from GIS; ask only if unresolved)",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Garbage burning / air pollution smoke",
+   "request_en": "Please inspect and stop open garbage burning here."
+  },
+  {
+   "intent": "public_toilet",
+   "keywords": [
+    "toilet",
+    "kazhivarai",
+    "public toilet",
+    "moodi irukku",
+    "கழிவறை"
+   ],
+   "p0": false,
+   "p0_if": null,
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Public Health",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Public Toilet>Toilets not in use/ closed|Cleanliness/ water supply in toilets|Broken sinks, toilets or urinals and doors",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      }
+     ],
+     "gcc_group_id": 12,
+     "gcc_subtype_ids": [
+      439,
+      435,
+      436
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Toilet Maintenance|Toilet - Sanitation|Pay and Use Toilet",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipality",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "Town Panchayat",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "Village Panchayat",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "toilet_issue",
+     "required_for": [
+      "gcc_pgrs"
+     ],
+     "question_intent": "Closed, dirty, no water, or no light?",
+     "identifier": false
+    },
+    {
+     "slot": "contact_consent",
+     "required_for": [
+      "gcc_pgrs",
+      "ccmc_grievance",
+      "tnpcb_olgprs",
+      "cm_helpline_1100",
+      "cmwssb_gms",
+      "twad_punal",
+      "tnpds"
+     ],
+     "question_intent": "Is it OK to share your mobile with the department? The portal will send the OTP to you (agent never reads or stores it)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Public toilet closed / unmaintained",
+   "request_en": "Please inspect, clean, and reopen the public toilet."
+  },
+  {
+   "intent": "water_logging_flood",
+   "keywords": [
+    "thanni nikkudhu",
+    "water logging",
+    "flood",
+    "mazhai thanni",
+    "veettukulla thanni",
+    "வெள்ளம்",
+    "மழைநீர் தேக்கம்"
+   ],
+   "p0": false,
+   "p0_if": "water entering home, person trapped, or wire in water",
+   "p0_if_rules": [
+    {
+     "rule_code": "P0_FLOOD_RESCUE",
+     "tokens": [
+      "வீட்டுக்குள்ள",
+      "வீட்டுக்குள்",
+      "inside the house",
+      "entering home",
+      "வெளிய வர முடியல",
+      "வெளியே வர முடியல",
+      "மாட்டிக்கிட்டா",
+      "மாட்டிக்கிட்டாங்க",
+      "சிக்கிட்டா",
+      "சிக்கிட்டாங்க",
+      "stuck inside",
+      "trapped"
+     ]
+    },
+    {
+     "rule_code": "P0_ELECTRICAL_HAZARD",
+     "tokens": [
+      "கம்பி",
+      "வயர்",
+      "wire",
+      "kambi",
+      "current",
+      "கரண்ட்",
+      "மின்",
+      "ஷாக்",
+      "shock"
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "area_type": "gcc",
+     "department": "GCC Storm Water Drain / Flood control",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Water Stagnation>Stagnation of Water",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "gcc_pgrs",
+       "category": "Flood>Water entering Home/Shop|Trap at home/ any place|EB wire cut/Spark seen",
+       "note": null,
+       "scope": "Greater Chennai Corporation"
+      },
+      {
+       "contract_id": "emergency_1070",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ],
+     "gcc_group_id": 20,
+     "gcc_subtype_ids": [
+      138,
+      448,
+      453
+     ]
+    },
+    {
+     "area_type": "corporation",
+     "department": "Corporation",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "ulb_madurai",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Madurai Corporation"
+      },
+      {
+       "contract_id": "ulb_trichy",
+       "category": null,
+       "note": "P10 2026-12-09, routed only",
+       "scope": "Tiruchirappalli Corporation"
+      },
+      {
+       "contract_id": "ccmc_grievance",
+       "category": "Flood Management",
+       "note": null,
+       "scope": "Coimbatore City Municipal Corporation"
+      },
+      {
+       "contract_id": "emergency_1077",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "municipality",
+     "department": "Municipality / District EOC",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "emergency_1077",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "town_panchayat",
+     "department": "District EOC",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "emergency_1077",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    },
+    {
+     "area_type": "village_panchayat",
+     "department": "District EOC",
+     "owner": "local_body",
+     "confirmed": true,
+     "road_class": null,
+     "channels": [
+      {
+       "contract_id": "emergency_1077",
+       "category": null,
+       "note": null,
+       "scope": null
+      },
+      {
+       "contract_id": "cm_helpline_1100",
+       "category": null,
+       "note": null,
+       "scope": null
+      }
+     ]
+    }
+   ],
+   "ask": [
+    {
+     "slot": "location",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Where exactly? Landmark / street / area (GIS resolves ward/zone; ask landmark disambiguation only if multi-ward)",
+     "identifier": false
+    },
+    {
+     "slot": "inside_home_or_trapped",
+     "required_for": [
+      "*"
+     ],
+     "question_intent": "Is water entering the house? Is anyone trapped? Wire in water? (any yes -> P0)",
+     "identifier": false
+    }
+   ],
+   "issue_en": "Water logging / flood stagnation",
+   "request_en": "Please deploy pumping/drainage teams and clear the water logging."
+  }
+ ],
+ "channel_contracts": [
+  {
+   "channel_id": "gcc_pgrs",
+   "verified": "repo 2026-11-28 field ids; category labels from ERP list 2026-11-29; live PGRS dropdown NOT confirmed",
+   "confirmed": false,
+   "fields": [
+    {
+     "name": "share_mobile",
+     "required": "unknown",
+     "kind": "choice",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "mobile",
+     "required": "unknown",
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "mobile_otp",
+     "required": "unknown",
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "share_email",
+     "required": "unknown",
+     "kind": "choice",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "email",
+     "required": "unknown",
+     "kind": "email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "name",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "gender",
+     "required": true,
+     "kind": "choice",
+     "options": [
+      "Male",
+      "Female",
+      "Transgender"
+     ],
+     "pii": true,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "location_search",
+     "required": "unknown",
+     "kind": "text(min5)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "street",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "landmark",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "latitude",
+     "required": "unknown",
+     "kind": "geo",
+     "options": null,
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "longitude",
+     "required": "unknown",
+     "kind": "geo",
+     "options": null,
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "category",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": [
+      "Street Light",
+      "Park and Playground",
+      "Public Toilet",
+      "Building Plan Permission",
+      "Tax and Licence",
+      "Voter ID",
+      "Garbage",
+      "General",
+      "Public Health",
+      "Road and Footpath",
+      "Water Stagnation",
+      "Air Quality",
+      "Storm Water Drains",
+      "Flood",
+      "MEGA STREETS - PLANNING PHASE",
+      "MEGA STREETS - OPERATION PHASE",
+      "MEGA STREETS - CONSTRUCTION PHASE"
+     ],
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "subcategory",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "description",
+     "required": "unknown",
+     "kind": "text(max400)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    },
+    {
+     "name": "photo",
+     "required": "unknown",
+     "kind": "file(image/*,<1MB)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://gccservices.in/pgr/registercomplaints"
+    }
+   ]
+  },
+  {
+   "channel_id": "gcc_erp_legacy",
+   "verified": "2026-11-29 visible markers",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "mobile",
+     "required": true,
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "otp",
+     "required": "unknown",
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "name",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "gender",
+     "required": "unknown",
+     "kind": "choice",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "street_address",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "pin_code",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "email",
+     "required": "unknown",
+     "kind": "email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "area",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": "~290 locality names (see md §2.2)",
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "locality",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "street",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "specific_location",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "complaint_types",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": [
+      "Street Light",
+      "Park and Playground",
+      "Public Toilet",
+      "Building Plan Permission",
+      "Tax and Licence",
+      "Voter ID",
+      "Garbage",
+      "General",
+      "Public Health",
+      "Road and Footpath",
+      "Water Stagnation",
+      "Air Quality",
+      "Storm Water Drains",
+      "Flood",
+      "MEGA STREETS - PLANNING PHASE",
+      "MEGA STREETS - OPERATION PHASE",
+      "MEGA STREETS - CONSTRUCTION PHASE"
+     ],
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "title",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "assessment_number",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "description",
+     "required": true,
+     "kind": "text(max400)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "social_link",
+     "required": "unknown",
+     "kind": "url",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "file",
+     "required": "unknown",
+     "kind": "file(photo/video)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    },
+    {
+     "name": "anonymous",
+     "required": true,
+     "kind": "choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://erp.chennaicorporation.gov.in/pgr/citizen/BeforeReg.do"
+    }
+   ]
+  },
+  {
+   "channel_id": "ccmc_grievance",
+   "verified": "2026-11-29",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "mobile",
+     "required": true,
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "name",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "email",
+     "required": false,
+     "kind": "email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "otp",
+     "required": "unknown",
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "communication_address",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "locality",
+     "required": true,
+     "kind": "dynamic_choice+text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "ward",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "zone",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "door_no",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "address",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "assessment_no",
+     "required": false,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "complaint_category",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": [
+      "Pension",
+      "Family Pension",
+      "DCRG Commutation Santioned Details",
+      "Court Case - Zone Wise",
+      "Court Cases - Head Quarter",
+      "Appointment and Postings",
+      "Education (Establishments) - Higher Secondary",
+      "Education (Establishments) Elementary",
+      "Education (Establishments) Middle",
+      "Election Regards",
+      "VoterID Card",
+      "Online Payment/Receipt",
+      "Web site issues",
+      "Street Light Related",
+      "Drinking water contamination",
+      "Drinking water supply",
+      "Water Charge",
+      "Water Connection",
+      "Water Supply Leakage Repairs",
+      "Borewell and Well Water Supply",
+      "Building Application",
+      "Building plan Renewal",
+      "Building Planning Permission",
+      "Building Plans Verification",
+      "Bus Shelter",
+      "Delimitation",
+      "Encroachment",
+      "Hoarding Removal",
+      "Petty Shop",
+      "Reserve Site",
+      "Survey",
+      "Town Planning - Others",
+      "Unauthorised Construction",
+      "Basic Amenities",
+      "Petitions",
+      "Buliding Debris",
+      "Burial Ground and Electrical Crematorium Maintenance",
+      "Bus Stand Maintenance",
+      "Culvert",
+      "Desiliting of Drain/Canal",
+      "Engineering Works - Others",
+      "Flood Management",
+      "Foot Path",
+      "Lake - Works",
+      "Maintenance/Repairs Of Roads",
+      "Park Maintenance",
+      "Speed Breaker",
+      "Storm Water Drain Construction",
+      "Toilet Maintenance",
+      "UGD connection and Maintenance",
+      "Appointments and Postings – Compassionate Appointments",
+      "Complaints on Official/Staff",
+      "Staff - Others",
+      "Staff - Promotion request",
+      "Staff - Senoirity",
+      "Staff - Transfer request",
+      "Birth and Death",
+      "Compost Yard Related Issues",
+      "D and O Trade Details",
+      "Dr.Muthulakshmi Reddy Maternity Benefit Scheme",
+      "Drain",
+      "Garbage",
+      "Health Department - Others",
+      "Lake - Sanitation",
+      "Mosquito minace",
+      "Park - Sanitation",
+      "Solid Waste Management",
+      "Toilet - Sanitation",
+      "Name Correction",
+      "Name Transfer",
+      "New Assessments",
+      "Parking Charges",
+      "Pay and Use Toilet",
+      "Professional Tax",
+      "Property Tax",
+      "Revenue - Others",
+      "Vacant Land Tax",
+      "Water Tax",
+      "Smart City Related",
+      "Animal nuisance",
+      "Stray Dog Nuisance"
+     ],
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "description_ta",
+     "required": false,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "description_en",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "attachments_1_to_4",
+     "required": false,
+     "kind": "file(pdf/png/jpeg/jpg,<2MB each)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "captcha",
+     "required": true,
+     "kind": "verify_citizen",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    }
+   ]
+  },
+  {
+   "channel_id": "ccmc_whatsapp",
+   "verified": "2026-11-29 (free text: grievance details, area details, name, email; optional photo) wa:8190000200 / commr.coimbatore@tn.gov.in",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "grievance_details",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "area_details",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "name",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "email",
+     "required": false,
+     "kind": "email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    },
+    {
+     "name": "photo",
+     "required": false,
+     "kind": "file",
+     "options": null,
+     "pii": false,
+     "source_url": "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+    }
+   ]
+  },
+  {
+   "channel_id": "tnpcb_olgprs",
+   "verified": "2026-11-29",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "latitude",
+     "required": false,
+     "kind": "geo",
+     "options": null,
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "longitude",
+     "required": false,
+     "kind": "geo",
+     "options": null,
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "name",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "mobile",
+     "required": true,
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "email",
+     "required": false,
+     "kind": "email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "address",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "zip_code",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "otp",
+     "required": true,
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "complaint_type",
+     "required": true,
+     "kind": "choice",
+     "options": [
+      "WATER POLLUTION",
+      "AIR POLLUTION",
+      "BIOMEDICAL WASTE",
+      "HAZARDOUS WASTE",
+      "MUNICIPAL SOLID WASTE",
+      "OTHER WASTE",
+      "AIR & WATER POLLUTION",
+      "NOISE POLLUTION",
+      "OTHERS"
+     ],
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "district",
+     "required": true,
+     "kind": "choice",
+     "options": [
+      "ARIYALUR",
+      "CHENNAI",
+      "COIMBATORE",
+      "CUDDALORE",
+      "DHARMAPURI",
+      "DINDIGUL",
+      "ERODE",
+      "KANCHEEPURAM",
+      "KANYAKUMARI",
+      "KARUR",
+      "KRISHNAGIRI",
+      "MADURAI",
+      "NAGAPATTINAM",
+      "NAMAKKAL",
+      "PERAMBALUR",
+      "PUDUKKOTTAI",
+      "RAMANATHAPURAM",
+      "SALEM",
+      "SIVAGANGAI",
+      "THANJAVUR",
+      "THE NILGIRIS",
+      "THENI",
+      "TIRUCHIRAPPALLI",
+      "THIRUVARUR",
+      "THOOTHUKKUDI",
+      "TIRUNELVELI",
+      "TIRUPPUR",
+      "TIRUVALLUR",
+      "TIRUVANNAMALAI",
+      "VELLORE",
+      "VILLUPURAM",
+      "VIRUDHUNAGAR",
+      "CHENGALPATTU",
+      "TENKASI",
+      "KALLAKURICHI",
+      "THIRUPATHUR",
+      "RANIPET",
+      "MAYILADUTHURAI"
+     ],
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "taluk",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "village",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "complaint_text",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "file1",
+     "required": false,
+     "kind": "file(pdf/doc; no dot/space in name)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    },
+    {
+     "name": "file2",
+     "required": false,
+     "kind": "file(pdf/doc)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://tnpcb.gov.in/olgprs/"
+    }
+   ]
+  },
+  {
+   "channel_id": "tnpcb_email",
+   "verified": "2026-11-29 complaint@tnpcb.gov.in; toll-free 1800-425-6750; no template published",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "free_text",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.tnpcb.gov.in/helpdesk.php"
+    }
+   ]
+  },
+  {
+   "channel_id": "cm_helpline_1100",
+   "verified": "2026-11-29 FAQ only; post-login fields UNCONFIRMED",
+   "confirmed": false,
+   "fields": [
+    {
+     "name": "mobile_or_email_login",
+     "required": true,
+     "kind": "tel/email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs"
+    },
+    {
+     "name": "otp",
+     "required": true,
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs"
+    },
+    {
+     "name": "department",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": [
+      "Other Petitions (fallback)"
+     ],
+     "pii": false,
+     "source_url": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs"
+    },
+    {
+     "name": "description",
+     "required": "unknown",
+     "kind": "text(ta/en)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs"
+    },
+    {
+     "name": "attachments",
+     "required": false,
+     "kind": "file(docs/photos/videos, <=20MB total)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cmhelpline.tnega.org/portal/en/kb/articles/tamil-nadu-cm-helpline-faqs"
+    }
+   ]
+  },
+  {
+   "channel_id": "cmwssb_gms",
+   "verified": "repo 2026-11-26 Angular extraction; NOT revalidated (app shell 2026-11-29)",
+   "confirmed": false,
+   "fields": [
+    {
+     "name": "complaintType",
+     "required": "unknown",
+     "kind": "choice",
+     "options": [
+      "Public Complaint",
+      "Consumer Complaint"
+     ],
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "complMobNo",
+     "required": "unknown",
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "captcha",
+     "required": "unknown",
+     "kind": "verify_citizen",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "otp",
+     "required": "unknown",
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "complName",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "complDoorNo",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "complAreaName",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "depoStationCode",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "localityDtlsCode",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "streetDtlsCode",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "ccId",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "cscId",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "probDurationDays",
+     "required": "unknown",
+     "kind": "number",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "complRemarks",
+     "required": "unknown",
+     "kind": "text(max200)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "complFile",
+     "required": "unknown",
+     "kind": "file(<5MB)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms-cmwssb.tn.gov.in/"
+    },
+    {
+     "name": "cmc_consumer_no",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cmwssb.tn.gov.in/node/106"
+    }
+   ]
+  },
+  {
+   "channel_id": "twad_punal",
+   "verified": "2026-11-29 landing page; form fields from repo 2026-11-26 NOT revalidated",
+   "confirmed": false,
+   "fields": [
+    {
+     "name": "mobile",
+     "required": true,
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "otp",
+     "required": true,
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "district",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "local_body_type",
+     "required": "unknown",
+     "kind": "choice",
+     "options": [
+      "Corporation",
+      "Municipality",
+      "Town Panchayat",
+      "Village Panchayat",
+      "TWAD CWSS"
+     ],
+     "pii": false,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "block_or_ward",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "street_or_habitation",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "category",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "description",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://punal.tn.gov.in"
+    },
+    {
+     "name": "photo",
+     "required": "unknown",
+     "kind": "file",
+     "options": null,
+     "pii": false,
+     "source_url": "https://punal.tn.gov.in"
+    }
+   ]
+  },
+  {
+   "channel_id": "tnpdcl_minnagam",
+   "verified": "2026-11-29 policy note (37 types) + press (WhatsApp bot)",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "mobile_or_sc_number",
+     "required": true,
+     "kind": "tel/text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://www.dtnext.in/news/tamilnadu/tneb-launches-24x7-whatsapp-chatbot-for-power-plaints"
+    },
+    {
+     "name": "district",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.dtnext.in/news/tamilnadu/tneb-launches-24x7-whatsapp-chatbot-for-power-plaints"
+    },
+    {
+     "name": "locality",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.dtnext.in/news/tamilnadu/tneb-launches-24x7-whatsapp-chatbot-for-power-plaints"
+    },
+    {
+     "name": "problem_type",
+     "required": true,
+     "kind": "choice",
+     "options": "37 types, list not public",
+     "pii": false,
+     "source_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2024_25.pdf"
+    },
+    {
+     "name": "photo",
+     "required": false,
+     "kind": "file",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.dtnext.in/news/tamilnadu/tneb-launches-24x7-whatsapp-chatbot-for-power-plaints"
+    }
+   ]
+  },
+  {
+   "channel_id": "tnpdcl_ccms",
+   "verified": "repo gate only",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "mobile",
+     "required": true,
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2024_25.pdf"
+    },
+    {
+     "name": "captcha",
+     "required": true,
+     "kind": "verify_citizen",
+     "options": null,
+     "pii": false,
+     "source_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2024_25.pdf"
+    },
+    {
+     "name": "otp",
+     "required": true,
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2024_25.pdf"
+    }
+   ]
+  },
+  {
+   "channel_id": "tnpds",
+   "verified": "repo 2026-11-26; site bot-protected 2026-11-29 (not bypassed)",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "name",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://www.tnpds.gov.in/pages/complaint.xhtml"
+    },
+    {
+     "name": "mobileNumber",
+     "required": true,
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://www.tnpds.gov.in/pages/complaint.xhtml"
+    },
+    {
+     "name": "otp",
+     "required": true,
+     "kind": "verify_portal",
+     "options": null,
+     "pii": true,
+     "source_url": "https://www.tnpds.gov.in/pages/complaint.xhtml"
+    },
+    {
+     "name": "email",
+     "required": "unknown",
+     "kind": "email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://www.tnpds.gov.in/pages/complaint.xhtml"
+    },
+    {
+     "name": "classification",
+     "required": "unknown",
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.tnpds.gov.in/pages/complaint.xhtml"
+    },
+    {
+     "name": "problemDescription",
+     "required": "unknown",
+     "kind": "text(max1000)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.tnpds.gov.in/pages/complaint.xhtml"
+    }
+   ]
+  },
+  {
+   "channel_id": "namma_saalai",
+   "verified": "2026-11-29 App Store listing",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "photo",
+     "required": true,
+     "kind": "file(camera)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://apps.apple.com/in/app/namma-saalai/id6449730083"
+    },
+    {
+     "name": "precise_location",
+     "required": true,
+     "kind": "geo(must be on State Highway)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://apps.apple.com/in/app/namma-saalai/id6449730083"
+    },
+    {
+     "name": "name",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": true,
+     "source_url": "https://apps.apple.com/in/app/namma-saalai/id6449730083"
+    },
+    {
+     "name": "phone",
+     "required": "unknown",
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://apps.apple.com/in/app/namma-saalai/id6449730083"
+    },
+    {
+     "name": "email",
+     "required": "unknown",
+     "kind": "email",
+     "options": null,
+     "pii": true,
+     "source_url": "https://apps.apple.com/in/app/namma-saalai/id6449730083"
+    }
+   ]
+  },
+  {
+   "channel_id": "nhai_1033",
+   "verified": "2026-11-29 PIB release",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "category",
+     "required": true,
+     "kind": "choice",
+     "options": [
+      "highway or toll plaza operation",
+      "potholes and maintenance",
+      "unauthorized occupation",
+      "safety hazards"
+     ],
+     "pii": false,
+     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1945405"
+    },
+    {
+     "name": "geo_tagged_photo_or_video",
+     "required": "unknown",
+     "kind": "file",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1945405"
+    }
+   ]
+  },
+  {
+   "channel_id": "cpgrams",
+   "verified": "2026-11-29 FAQ (exclusions, routing to state); form fields UNCONFIRMED",
+   "confirmed": false,
+   "fields": [
+    {
+     "name": "registration_login",
+     "required": true,
+     "kind": "account",
+     "options": null,
+     "pii": true,
+     "source_url": "https://pgportal.gov.in/Home/Faq"
+    },
+    {
+     "name": "ministry_or_state_department",
+     "required": true,
+     "kind": "dynamic_choice",
+     "options": null,
+     "pii": false,
+     "source_url": "https://pgportal.gov.in/Home/Faq"
+    },
+    {
+     "name": "description",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://pgportal.gov.in/Home/Faq"
+    },
+    {
+     "name": "attachment",
+     "required": false,
+     "kind": "file(pdf)",
+     "options": null,
+     "pii": false,
+     "source_url": "https://pgportal.gov.in/Home/Faq"
+    }
+   ]
+  },
+  {
+   "channel_id": "district_gdp",
+   "verified": "2026-11-29 district guidance only (gdp.tn.gov.in unreachable)",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "mobile",
+     "required": true,
+     "kind": "tel",
+     "options": null,
+     "pii": true,
+     "source_url": "https://kallakurichi.nic.in/service/public-grievance-processing-service/"
+    },
+    {
+     "name": "petition_text",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://kallakurichi.nic.in/service/public-grievance-processing-service/"
+    }
+   ]
+  },
+  {
+   "channel_id": "mtc_149",
+   "verified": "press only",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "bus_or_route_no",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.dtnext.in/news/chennai/mtc-launches-whatsapp-chatbot-service-for-quality-of-service-for-passengers-822180"
+    },
+    {
+     "name": "time_and_stop",
+     "required": "unknown",
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.dtnext.in/news/chennai/mtc-launches-whatsapp-chatbot-service-for-quality-of-service-for-passengers-822180"
+    }
+   ]
+  },
+  {
+   "channel_id": "tnstc_email",
+   "verified": "2026-11-29 commercial@tnstc.org (labelled suggestions)",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "free_text",
+     "required": true,
+     "kind": "text",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.tnstc.in/inner_pages_2024/suggestions.html"
+    }
+   ]
+  },
+  {
+   "channel_id": "emergency_1070_1077",
+   "verified": "TNSDMA 2023 directory (search snippet)",
+   "confirmed": true,
+   "fields": [
+    {
+     "name": "voice_call",
+     "required": true,
+     "kind": "phone",
+     "options": null,
+     "pii": false,
+     "source_url": "https://www.tnsdma.tn.gov.in/app/webroot/img/2022/DisasterTelephoneBook_2023.pdf"
+    }
+   ]
+  }
+ ],
+ "crosswalk": {
+  "gcc_pgrs": "corp-chennai-pgrs",
+  "gcc_1913": "corp-chennai-1913",
+  "gcc_whatsapp": "corp-chennai-whatsapp-1",
+  "ccmc_grievance": "corp-coimbatore-portal-3",
+  "ccmc_whatsapp": "corp-coimbatore-whatsapp-1",
+  "cm_helpline_1100": "state-cm-helpline-1100",
+  "cmwssb_gms": "corp-chennai-cmwssb-web",
+  "cmwssb_1916": "corp-chennai-cmwssb",
+  "cmwssb_whatsapp": "corp-chennai-cmwssb-wa",
+  "twad_punal": "state-twad-web",
+  "tnpdcl_minnagam": "state-tnpdcl-minnagam",
+  "tnpdcl_ccms": "state-tnpdcl-ccms",
+  "tnpdcl_cgrf": "state-tnpdcl-cgrf",
+  "tnpds": "state-tnpds-web",
+  "tnpds_1967": "state-tnpds-1967",
+  "tnpcb_olgprs": "state-tnpcb-olgprs",
+  "tnpcb_email": "state-tnpcb-email",
+  "namma_saalai": "state-highways-nammasaalai",
+  "mtc_149": "corp-chennai-mtc-149",
+  "tnstc_email": "state-tnstc-email",
+  "emergency_1070": "state-disaster-1070",
+  "emergency_1077": "state-disaster-1077",
+  "district_gdp": "district:monday-gdp",
+  "cpgrams": "central-cpgrams",
+  "nhai_1033": null,
+  "mtc_whatsapp": null,
+  "emergency_112_if_injury": null
+ },
+ "contract_only_agent_use": {
+  "nhai_1033": "tell_citizen",
+  "mtc_whatsapp": "tell_citizen"
+ }
+}

@@ -1,0 +1,22 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+*.db
+*.db-shm
+*.db-wal
+harness/audio_cache/
+
+# Recordings and local databases (never commit call audio or call data)
+*.wav
+*.mp3
+*.ogg
+!data/emergency_clips/*.wav
+*.sqlite
+*.sqlite3
+
+# Auto-loaded compose override: never create or commit (dev flags live in docker-compose.dev.yml)
+docker-compose.override.yml
+dev-trace/

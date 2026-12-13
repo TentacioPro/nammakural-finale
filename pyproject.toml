@@ -1,0 +1,31 @@
+[project]
+name = "nammakural-v2"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "livekit-agents==1.9.1",
+    "livekit-plugins-sarvam==1.9.1",
+    "livekit-plugins-silero==1.9.1",
+    "livekit-plugins-noise-cancellation==0.3.3",
+    "livekit-api>=1.2.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.28.0",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.10.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "integration: live external API tests (opt-in via NK_RUN_INTEGRATION=1)",
+]

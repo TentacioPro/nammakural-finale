@@ -1,0 +1,50 @@
+# Copy-card configuration by portal_id (D10 item 5, B1). Code holds no portal ids or phone numbers.
+gcc_pgrs:
+  details_cap: 400
+  call: ["1913"]
+  whatsapp: "919445061913"      # DT Next 26 Aug 2025; bot flow O2 unknown
+  whatsapp_menu_hint: true      # show the "send Hi, choose complaint, paste" hint until O2
+  portal_url: "https://gccservices.in/pgr/registercomplaints"
+  no_otp_hint: false            # true only after O1 closes (a real submission with mobile "No")
+  no_pin_hint_key: gcc_no_pin_hint
+cmwssb_gms:
+  details_cap: 200
+  call: ["1916", "04445674567"]
+  whatsapp: "918144930308"      # cmwssb.tn.gov.in footer, 8 Dec
+  whatsapp_menu_hint: true
+  portal_url: "https://cms-cmwssb.tn.gov.in/"   # deep route not confirmed; site root
+  keep_ready_key: cmwssb_keep_ready_ta
+tnpdcl_minnagam:
+  details_cap: 400
+  call: ["9498794987"]
+  p0_first: ["1912", "112"]     # shown above everything when the draft has an electrical P0
+  whatsapp: "919498794987"      # press only (DT Next 2 Oct 2026)
+  whatsapp_hidden: true         # until the owner's phone check (P7 §6 item 2)
+  portal_url: "https://ccms.tangedco.org/tangedco-public/"
+  keep_ready_key: tnpdcl_keep_ready_ta
+tnpdcl_ccms: {same_as: tnpdcl_minnagam}
+ccmc_grievance:
+  route_only: true
+  details_cap: 400
+  portal_url: "https://grievance.smartccmc.com/Public/Newgrievance.aspx"
+  whatsapp: "918190000200"      # ccmc.gov.in homepage "whatsapp grievance - 8190000200"
+  call: ["04222302323"]         # CCMC landline +91-422-2302323
+ulb_madurai:
+  route_only: true
+  details_cap: 400
+  portal_url: "https://maduraipublic.grievancecell.org/"
+  call: []
+ulb_trichy:
+  route_only: true
+  details_cap: 400
+  portal_url: "https://trichypublic.grievancecell.org/"
+  whatsapp: "918300113000"      # Tiruchirappalli Corporation homepage wa.me
+  call: ["18001021994"]         # Tiruchirappalli Corporation toll-free
+mtc_149:
+  details_cap: 400
+  portal_url: "https://mtcbus.tn.gov.in/"
+  call: ["149"]
+tnstc_bus:
+  details_cap: 400
+  portal_url: "https://www.tnstc.in/"
+  call: []
