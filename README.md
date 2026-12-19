@@ -2,7 +2,7 @@
 
 A Tamil-first civic voice agent. A citizen speaks once, in Tamil, Tanglish or English. The agent finds the right office and ward from a landmark and reads the complaint back in Tamil. Once the citizen confirms twice, in their own words, it hands over a filing that is ready to send through the official public channel. The citizen fills in no form.
 
-**Live call page:** https://3-109-96-242.sslip.io/call
+**Case study:** [NammaKural, from idea to finale](https://abishek.pro/writing/nammakural-idea-to-finale/). The hosted demo was switched off after the 13 December 2026 finale.
 
 Lines it never crosses:
 - Nothing is sent before the read-back and two spoken confirmations.
